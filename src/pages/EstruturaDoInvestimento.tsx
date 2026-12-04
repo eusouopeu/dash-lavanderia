@@ -1,5 +1,6 @@
 import { BanknotesIcon, BuildingOffice2Icon, ScaleIcon } from '@heroicons/react/24/outline'
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import { Panel, SectionHeader } from '../components/Panel'
 import { KpiCard } from '../components/KpiCard'
 import {
@@ -50,31 +51,31 @@ function InvestmentBreakdownBar() {
 
 function AtivosFixosTable() {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[640px]">
         <caption className="sr-only">Investimentos em ativos fixos</caption>
         <thead>
-          <tr className="border-b border-borda-card">
-            <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="rotulo block">Equipamento</span>
+          <tr>
+            <th scope="col">
+              Equipamento
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Qtd.</span>
+            <th scope="col" className="num">
+              Qtd.
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Preço unit. (R$)</span>
+            <th scope="col" className="num">
+              Preço unit.
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Total (R$)</span>
+            <th scope="col" className="num">
+              Total
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Vida útil</span>
+            <th scope="col" className="num">
+              Vida útil
             </th>
           </tr>
         </thead>
         <tbody>
           {ATIVOS_FIXOS.map((item) => (
-            <tr key={item.equipamento} className="border-b border-borda last:border-0 hover:bg-fundo">
+            <tr key={item.equipamento}>
               <td className="px-3 py-2.5 text-apoio text-texto">{item.equipamento}</td>
               <td className="px-3 py-2.5 text-right text-apoio text-texto-2">{item.qtd}</td>
               <td className="px-3 py-2.5 text-right text-apoio text-texto-2">
@@ -90,7 +91,7 @@ function AtivosFixosTable() {
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-borda-forte">
+          <tr className="total">
             <td className="px-3 py-3 text-apoio font-semibold text-texto">TOTAL</td>
             <td />
             <td />
@@ -101,7 +102,7 @@ function AtivosFixosTable() {
           </tr>
         </tfoot>
       </table>
-    </div>
+    </Tabela>
   )
 }
 
@@ -130,22 +131,22 @@ function CapitalDeGiroTable() {
 
 function CustosFixosMensaisTable() {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[420px]">
         <caption className="sr-only">Custos fixos mensais, Ano 1</caption>
         <thead>
-          <tr className="border-b border-borda-card">
-            <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="rotulo block">Item</span>
+          <tr>
+            <th scope="col">
+              Item
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Valor mensal (R$)</span>
+            <th scope="col" className="num">
+              Valor mensal
             </th>
           </tr>
         </thead>
         <tbody>
           {CUSTOS_FIXOS_MENSAIS.map((item) => (
-            <tr key={item.item} className="border-b border-borda last:border-0 hover:bg-fundo">
+            <tr key={item.item}>
               <td className="px-3 py-2.5 text-apoio text-texto">{item.item}</td>
               <td className="px-3 py-2.5 text-right text-apoio font-semibold text-texto">
                 {formatBRLValue(item.valor)}
@@ -154,7 +155,7 @@ function CustosFixosMensaisTable() {
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-borda-forte">
+          <tr className="total">
             <td className="px-3 py-3 text-apoio font-bold text-texto">TOTAL</td>
             <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(TOTAL_CUSTOS_FIXOS_MENSAIS)}
@@ -162,7 +163,7 @@ function CustosFixosMensaisTable() {
           </tr>
         </tfoot>
       </table>
-    </div>
+    </Tabela>
   )
 }
 
@@ -172,22 +173,22 @@ function BalancoPatrimonialTable() {
     BALANCO_PATRIMONIAL_ANO0.passivoPatrimonioLiquido.length,
   )
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[560px]">
         <caption className="sr-only">Balanço patrimonial do Ano 0</caption>
         <thead>
-          <tr className="border-b border-borda-card">
-            <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="rotulo block">Ativo</span>
+          <tr>
+            <th scope="col">
+              Ativo
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Valor (R$)</span>
+            <th scope="col" className="num">
+              Valor
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom border-l border-borda-card pl-4">
-              <span className="rotulo block">Passivo + patrimônio líquido</span>
+            <th scope="col">
+              Passivo + patrimônio líquido
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="rotulo block">Valor (R$)</span>
+            <th scope="col" className="num">
+              Valor
             </th>
           </tr>
         </thead>
@@ -196,7 +197,7 @@ function BalancoPatrimonialTable() {
             const ativo = BALANCO_PATRIMONIAL_ANO0.ativos[i]
             const passivo = BALANCO_PATRIMONIAL_ANO0.passivoPatrimonioLiquido[i]
             return (
-              <tr key={i} className="border-b border-borda last:border-0 hover:bg-fundo">
+              <tr key={i}>
                 <td className="px-3 py-2.5 text-apoio text-texto">{ativo?.label ?? ''}</td>
                 <td className="px-3 py-2.5 text-right text-apoio text-texto">
                   {ativo ? formatBRLValue(ativo.valor) : ''}
@@ -212,7 +213,7 @@ function BalancoPatrimonialTable() {
           })}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-borda-forte">
+          <tr className="total">
             <td className="px-3 py-3 text-apoio font-bold text-texto">TOTAL ATIVO</td>
             <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(BALANCO_PATRIMONIAL_ANO0.totalAtivos)}
@@ -226,7 +227,7 @@ function BalancoPatrimonialTable() {
           </tr>
         </tfoot>
       </table>
-    </div>
+    </Tabela>
   )
 }
 

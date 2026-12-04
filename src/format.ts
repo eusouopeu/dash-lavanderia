@@ -5,10 +5,9 @@ export function formatBRL(value: number, digits = 2): string {
   return `R$ ${ptBR(value, digits)}`
 }
 
-/** Mesmo formato de formatBRL, sem o prefixo "R$" — para células de tabela
- * cuja unidade já está indicada no cabeçalho da coluna (ex.: "Total (R$)"). */
+/** Valor de célula de tabela: unidade no valor e negativo contábil entre parênteses ("(R$ 1.234,56)"). */
 export function formatBRLValue(value: number, digits = 2): string {
-  return ptBR(value, digits)
+  return value < 0 ? `(R$ ${ptBR(-value, digits)})` : `R$ ${ptBR(value, digits)}`
 }
 
 export function formatBRLCompact(value: number): string {

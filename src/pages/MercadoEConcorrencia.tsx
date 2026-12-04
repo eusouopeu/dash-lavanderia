@@ -1,4 +1,5 @@
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import { Panel, SectionHeader } from '../components/Panel'
 import { CONCORRENTES, FERMI, SWOT_ATRIBUTOS, SWOT_GRID } from '../data'
 import { formatNumber, formatPercent } from '../format'
@@ -48,24 +49,24 @@ function SwotGrid() {
     proposta: 'Nossa Proposta',
   }
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[720px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[720px]">
         <caption className="sr-only">Matriz SWOT comparativa entre concorrentes e a proposta</caption>
         <thead>
-          <tr className="border-b border-borda-card">
-            <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="rotulo block">Atributo</span>
+          <tr>
+            <th scope="col">
+              Atributo
             </th>
             {cols.map((id) => (
-              <th key={id} scope="col" className="px-3 py-2.5 text-center align-bottom">
-                <span className={`rotulo block ${id === 'proposta' ? '!text-primaria' : ''}`}>{labels[id]}</span>
+              <th key={id} scope="col" className="centro">
+                {labels[id]}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {SWOT_ATRIBUTOS.map((attr) => (
-            <tr key={attr} className="border-b border-borda last:border-0">
+            <tr key={attr}>
               <td className="px-3 py-2.5 text-apoio font-medium text-texto">{attr}</td>
               {cols.map((id) => {
                 const value = SWOT_GRID[attr][id]
@@ -89,7 +90,7 @@ function SwotGrid() {
           ))}
         </tbody>
       </table>
-    </div>
+    </Tabela>
   )
 }
 

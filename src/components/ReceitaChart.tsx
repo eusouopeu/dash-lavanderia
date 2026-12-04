@@ -45,7 +45,7 @@ export function ReceitaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?: n
     <>
     <Legenda itens={[{ nome: 'Receita', cor: CHART_PETROL }, { nome: 'Clientes no ano', cor: CHART_EMBER }]} />
     <ResponsiveContainer width="100%" height={height}>
-      <ComposedChart data={data} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
+      <ComposedChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid stroke={CHART_RULE} vertical={false} />
         <XAxis dataKey="ano" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: CHART_RULE }} dy={4} />
         <YAxis
@@ -54,7 +54,7 @@ export function ReceitaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?: n
           tickLine={false}
           axisLine={false}
           tickFormatter={(v) => `${(Number(v) / 1000).toLocaleString('pt-BR')}k`}
-          width={46}
+          width={60}
         />
         <YAxis yAxisId="right" orientation="right" tick={AXIS_TICK} tickLine={false} axisLine={false} width={40} />
         <Tooltip cursor={{ fill: CHART_CURSOR }} content={<ChartTooltip />} />

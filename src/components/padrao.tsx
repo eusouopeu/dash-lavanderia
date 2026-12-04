@@ -154,7 +154,7 @@ export function Tabela({ children, className = '', cartoes = true }: { children:
       const ths = [...caixa.querySelectorAll('thead tr:last-child th')]
       const rotulos = ths.flatMap((th) => Array(Number(th.getAttribute('colspan') ?? 1)).fill(th.textContent?.trim() ?? ''))
       setColunas(rotulos.length)
-      caixa.querySelectorAll('tbody tr').forEach((tr) => {
+      caixa.querySelectorAll('tbody tr, tfoot tr').forEach((tr) => {
         let k = 0
         tr.querySelectorAll(':scope > td, :scope > th').forEach((td) => {
           if (!td.hasAttribute('data-rotulo')) td.setAttribute('data-rotulo', rotulos[k] ?? '')

@@ -1,5 +1,6 @@
 import { PrinterIcon } from '@heroicons/react/24/outline'
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import {
   CENARIOS,
   CONCORRENTES,
@@ -44,10 +45,10 @@ function TabelaSimples({
   rows: (string | number)[][]
 }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[420px]">
         <thead>
-          <tr className="border-b border-borda-forte">
+          <tr>
             {headers.map((h, i) => (
               <th key={h} scope="col" className={`px-2 py-2 font-semibold text-texto ${i > 0 ? 'text-right' : ''}`}>
                 {h}
@@ -57,7 +58,7 @@ function TabelaSimples({
         </thead>
         <tbody>
           {rows.map((row, ri) => (
-            <tr key={ri} className="border-b border-borda last:border-0">
+            <tr key={ri}>
               {row.map((cell, ci) => (
                 <td key={ci} className={`px-2 py-1.5 ${ci > 0 ? ' text-right ' : ''} text-texto-2`}>
                   {cell}
@@ -67,7 +68,7 @@ function TabelaSimples({
           ))}
         </tbody>
       </table>
-    </div>
+    </Tabela>
   )
 }
 
@@ -220,7 +221,7 @@ export function RelatorioCompleto() {
             {formatBRL(m.financiamento.valorCapitalProprio)}).
           </p>
           <TabelaSimples
-            headers={['Custos fixos mensais (Ano 1)', 'Valor (R$)']}
+            headers={['Custos fixos mensais (Ano 1)', 'Valor']}
             rows={CUSTOS_FIXOS_MENSAIS.map((c) => [c.item, formatBRLValue(c.valor)])}
           />
           <p className="text-apoio text-texto-sub">
@@ -258,7 +259,7 @@ export function RelatorioCompleto() {
             explorar cenários intermediários).
           </p>
           <TabelaSimples
-            headers={['Cenário', 'VPL (R$)', 'TIR', 'Payback simples', 'WACC']}
+            headers={['Cenário', 'VPL', 'TIR', 'Payback simples', 'WACC']}
             rows={CENARIOS.map((c) => {
               const cm = calcularModelo(c)
               return [

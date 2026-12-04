@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowPathIcon } from '@heroicons/react/24/outline'
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import { Panel, SectionHeader } from '../components/Panel'
 import { KpiCard } from '../components/KpiCard'
 import { FluxoCaixaChart } from '../components/FluxoCaixaChart'
@@ -80,7 +81,7 @@ const SLIDERS: SliderConfig[] = [
 function ScenarioRow({ premissas, destaque }: { premissas: Premissas; destaque?: boolean }) {
   const m = useMemo(() => calcularModelo(premissas), [premissas])
   return (
-    <tr className={`border-b border-borda last:border-0 ${destaque ? 'bg-primaria-suave' : ''}`}>
+    <tr className={destaque ? 'marcada' : undefined}>
       <td className="px-3 py-2.5 text-apoio font-semibold text-texto">{premissas.nome}</td>
       <td className="px-3 py-2.5 text-right text-apoio text-texto">{formatBRLCompact(m.metricas.vpl)}</td>
       <td className="px-3 py-2.5 text-right text-apoio text-texto">{formatPercent(m.metricas.tir, 1)}</td>
@@ -154,27 +155,27 @@ export function PainelDeCenarios() {
           </div>
 
           <Panel title="Comparação dos três cenários">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-apoio">
+            <Tabela>
+              <table className="tabela sm:min-w-[560px]">
                 <thead>
-                  <tr className="border-b border-borda-card">
-                    <th scope="col" className="px-3 py-2.5 align-bottom">
-                      <span className="rotulo block">Cenário</span>
+                  <tr>
+                    <th scope="col">
+                      Cenário
                     </th>
-                    <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="rotulo block">VPL</span>
+                    <th scope="col" className="num">
+                      VPL
                     </th>
-                    <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="rotulo block">TIR</span>
+                    <th scope="col" className="num">
+                      TIR
                     </th>
-                    <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="rotulo block">Payback simples</span>
+                    <th scope="col" className="num">
+                      Payback simples
                     </th>
-                    <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="rotulo block">Payback descontado</span>
+                    <th scope="col" className="num">
+                      Payback descontado
                     </th>
-                    <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="rotulo block">WACC</span>
+                    <th scope="col" className="num">
+                      WACC
                     </th>
                   </tr>
                 </thead>
@@ -184,7 +185,7 @@ export function PainelDeCenarios() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </Tabela>
           </Panel>
         </section>
 

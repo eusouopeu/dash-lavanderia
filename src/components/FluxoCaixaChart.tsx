@@ -50,7 +50,7 @@ export function FluxoCaixaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?
     <>
     <Legenda itens={[{ nome: 'FCL do exercício', cor: CHART_PETROL }, { nome: 'FCL negativo', cor: CHART_NEGATIVO }, { nome: 'FCL acumulado', cor: CHART_INK }]} />
     <ResponsiveContainer width="100%" height={height}>
-      <ComposedChart data={dataWithCumulative} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
+      <ComposedChart data={dataWithCumulative} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid stroke={CHART_RULE} vertical={false} />
         <XAxis dataKey="ano" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: CHART_RULE }} dy={4} />
         <YAxis
@@ -58,7 +58,7 @@ export function FluxoCaixaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?
           tickLine={false}
           axisLine={false}
           tickFormatter={(v) => `${(Number(v) / 1000).toLocaleString('pt-BR')}k`}
-          width={46}
+          width={60}
         />
         <Tooltip cursor={{ fill: CHART_CURSOR }} content={<ChartTooltip />} />
         <Bar dataKey="fcl" radius={[4, 4, 0, 0]} isAnimationActive={false}>

@@ -1,5 +1,6 @@
 import { CheckCircleIcon } from '@heroicons/react/24/outline'
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import { Panel, SectionHeader } from '../components/Panel'
 import { KpiCard } from '../components/KpiCard'
 import { FLUXO_CAIXA, METRICAS_VIABILIDADE } from '../data'
@@ -12,23 +13,24 @@ function SaldoAcumuladoTable() {
     return acc
   }, [])
   return (
-    <table className="w-full border-collapse text-left text-apoio">
+    <Tabela>
+    <table className="tabela">
       <thead>
-        <tr className="border-b border-borda-card">
-          <th scope="col" className="px-3 py-2.5 align-bottom">
-            <span className="rotulo block">Ano</span>
+        <tr>
+          <th scope="col">
+            Ano
           </th>
-          <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="rotulo block">FCL (R$)</span>
+          <th scope="col" className="num">
+            FCL
           </th>
-          <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="rotulo block">Saldo acumulado (R$)</span>
+          <th scope="col" className="num">
+            Saldo acumulado
           </th>
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.ano} className="border-b border-borda last:border-0 hover:bg-fundo">
+          <tr key={r.ano}>
             <td className="px-3 py-2.5 text-apoio font-medium text-texto">Ano {r.ano}</td>
             <td className="px-3 py-2.5 text-right text-apoio text-texto">
               {formatBRLValue(r.fcl)}
@@ -43,6 +45,7 @@ function SaldoAcumuladoTable() {
         ))}
       </tbody>
     </table>
+    </Tabela>
   )
 }
 

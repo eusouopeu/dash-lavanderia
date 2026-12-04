@@ -1,4 +1,5 @@
 import { PageHeader } from '../layout/PageHeader'
+import { Tabela } from '../components/padrao'
 import { Panel, SectionHeader } from '../components/Panel'
 import { FluxoCaixaChart } from '../components/FluxoCaixaChart'
 import { ReceitaChart } from '../components/ReceitaChart'
@@ -15,30 +16,30 @@ import { formatBRL, formatBRLValue, formatNumber, formatPercent } from '../forma
 
 function FluxoTable() {
   const rows: { label: string; key: keyof (typeof FLUXO_CAIXA)[number]; isCurrency?: boolean }[] = [
-    { label: 'Ticket médio/cliente (R$)', key: 'ticketMedio', isCurrency: true },
+    { label: 'Ticket médio/cliente', key: 'ticketMedio', isCurrency: true },
     { label: 'Clientes/ano', key: 'clientesAno' },
-    { label: 'Receita (R$)', key: 'receita', isCurrency: true },
-    { label: 'Margem de contribuição total (R$)', key: 'margemContribuicaoTotal', isCurrency: true },
-    { label: 'Gastos fixos desembolsáveis (R$)', key: 'gastosFixosDesembolsaveis', isCurrency: true },
-    { label: 'EBITDA (R$)', key: 'ebitda', isCurrency: true },
-    { label: 'Depreciação (R$)', key: 'depreciacao', isCurrency: true },
-    { label: 'EBIT (R$)', key: 'ebit', isCurrency: true },
-    { label: 'FCO (R$)', key: 'fco', isCurrency: true },
-    { label: 'Investimentos (R$)', key: 'investimentos', isCurrency: true },
-    { label: 'Variação capital de giro (R$)', key: 'variacaoCapitalGiro', isCurrency: true },
+    { label: 'Receita', key: 'receita', isCurrency: true },
+    { label: 'Margem de contribuição total', key: 'margemContribuicaoTotal', isCurrency: true },
+    { label: 'Gastos fixos desembolsáveis', key: 'gastosFixosDesembolsaveis', isCurrency: true },
+    { label: 'EBITDA', key: 'ebitda', isCurrency: true },
+    { label: 'Depreciação', key: 'depreciacao', isCurrency: true },
+    { label: 'EBIT', key: 'ebit', isCurrency: true },
+    { label: 'FCO', key: 'fco', isCurrency: true },
+    { label: 'Investimentos', key: 'investimentos', isCurrency: true },
+    { label: 'Variação capital de giro', key: 'variacaoCapitalGiro', isCurrency: true },
   ]
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[760px] border-collapse text-left text-apoio">
+    <Tabela>
+      <table className="tabela sm:min-w-[760px]">
         <caption className="sr-only">Fluxo de caixa livre do projeto, ano a ano</caption>
         <thead>
-          <tr className="border-b border-borda-card">
-            <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="rotulo block">Linha</span>
+          <tr>
+            <th scope="col">
+              Linha
             </th>
             {FLUXO_CAIXA.map((f) => (
-              <th key={f.ano} scope="col" className="px-3 py-2.5 align-bottom text-right">
+              <th key={f.ano} scope="col" className="num">
                 <span className="rotulo block">Ano {f.ano}</span>
               </th>
             ))}
@@ -46,7 +47,7 @@ function FluxoTable() {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-b border-borda last:border-0 hover:bg-fundo">
+            <tr key={row.label}>
               <td className="whitespace-nowrap px-3 py-2 text-apoio font-medium text-texto">{row.label}</td>
               {FLUXO_CAIXA.map((f) => {
                 const v = f[row.key] as number | null
@@ -62,8 +63,8 @@ function FluxoTable() {
               })}
             </tr>
           ))}
-          <tr className="border-t-2 border-borda-forte">
-            <td className="px-3 py-3 text-apoio font-bold text-texto">FLUXO DE CAIXA LIVRE — FCL (R$)</td>
+          <tr className="total">
+            <td className="px-3 py-3 text-apoio font-bold text-texto">FLUXO DE CAIXA LIVRE — FCL</td>
             {FLUXO_CAIXA.map((f) => (
               <td key={f.ano} className="px-3 py-3 text-right text-apoio font-bold text-texto">
                 {formatBRLValue(f.fcl)}
@@ -72,29 +73,30 @@ function FluxoTable() {
           </tr>
         </tbody>
       </table>
-    </div>
+    </Tabela>
   )
 }
 
 function MargemTable() {
   return (
-    <table className="w-full border-collapse text-left text-apoio">
+    <Tabela>
+    <table className="tabela">
       <thead>
-        <tr className="border-b border-borda-card">
-          <th scope="col" className="px-3 py-2.5 align-bottom">
-            <span className="rotulo block">Ano</span>
+        <tr>
+          <th scope="col">
+            Ano
           </th>
-          <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="rotulo block">MC unitária (R$)</span>
+          <th scope="col" className="num">
+            MC unitária
           </th>
-          <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="rotulo block">% da receita (IMC)</span>
+          <th scope="col" className="num">
+            % da receita (IMC)
           </th>
         </tr>
       </thead>
       <tbody>
         {MARGEM_CONTRIBUICAO_UNITARIA.map((m) => (
-          <tr key={m.ano} className="border-b border-borda last:border-0 hover:bg-fundo">
+          <tr key={m.ano}>
             <td className="px-3 py-2.5 text-apoio font-medium text-texto">Ano {m.ano}</td>
             <td className="px-3 py-2.5 text-right text-apoio text-texto">
               {formatBRLValue(m.valor)}
@@ -106,6 +108,7 @@ function MargemTable() {
         ))}
       </tbody>
     </table>
+    </Tabela>
   )
 }
 
