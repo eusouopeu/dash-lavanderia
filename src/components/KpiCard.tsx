@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Kpi } from './padrao'
+import { Kpi, type Textura } from './padrao'
 
 interface KpiCardProps {
   label: string
@@ -10,6 +10,7 @@ interface KpiCardProps {
   icon?: ReactNode
   /** Cartão em destaque roxo (o do meio num grupo de três, o terceiro num de quatro ou mais). */
   destaque?: boolean
+  textura?: Textura
 }
 
 /* Separa símbolo e sufixo do número ("R$ 390.600" → "R$" + "390.600"; "45,2%" → "45,2" + "%"), para a unidade
@@ -20,11 +21,12 @@ function partes(valor: string) {
   return { prefixo: m[1]?.trim(), numero: m[2], unidade: m[3] || undefined }
 }
 
-export function KpiCard({ label, value, detail, icon, destaque = false }: KpiCardProps) {
+export function KpiCard({ label, value, detail, icon, destaque = false, textura }: KpiCardProps) {
   const { prefixo, numero, unidade } = partes(value)
   return (
     <Kpi
       destaque={destaque}
+      textura={textura}
       rotulo={
         <span className="flex w-full items-start justify-between gap-3">
           {label}

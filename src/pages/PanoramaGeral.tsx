@@ -59,6 +59,7 @@ export function PanoramaGeral() {
             icon={<ClockIcon className="h-4 w-4" />}
           />
           <KpiCard
+            textura="pontos-c"
             label="TMA / WACC"
             value={formatPercent(METRICAS_VIABILIDADE.tma, 2)}
             detail="30% dívida (BNB) + 70% capital próprio"
