@@ -57,13 +57,13 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <div className="mb-9 flex items-start justify-between gap-2 px-1">
         <div>
-          <p className="eyebrow !text-white/45">Estudo de viabilidade</p>
-          <p className="mt-2 text-[15px] font-semibold leading-tight text-sidebar-fg">
+          <p className="rotulo">Estudo de viabilidade</p>
+          <p className="mt-2 text-corpo font-semibold leading-tight text-texto">
             Lavanderia Self-Service
             <br />
             Rio Vermelho
           </p>
-          <p className="mt-2 font-mono text-[11px] text-white/45">Franquia Laundromat · Salvador/BA</p>
+          <p className="mt-2 text-apoio text-texto-sub">Franquia Laundromat · Salvador/BA</p>
         </div>
         <ThemeToggle />
       </div>
@@ -71,7 +71,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <nav className="flex flex-1 flex-col gap-7">
         {SECTIONS.map((section) => (
           <div key={section.title}>
-            <p className="eyebrow mb-2.5 px-1 !text-white/40">{section.title}</p>
+            <p className="rotulo mb-2 px-1">{section.title}</p>
             <ul className="space-y-0.5">
               {section.items.map((item) => (
                 <li key={item.to}>
@@ -80,17 +80,17 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `group flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors ${
+                      `group flex items-center gap-2 rounded-controle border px-3 py-2 text-apoio transition-colors ${
                         isActive
-                          ? 'bg-white/10 font-semibold text-sidebar-fg'
-                          : 'font-medium text-white/60 hover:bg-white/5 hover:text-sidebar-fg'
+                          ? 'border-borda-forte bg-superficie font-semibold text-texto'
+                          : 'border-transparent font-medium text-texto-sub hover:bg-fundo hover:text-texto'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
                         <item.icon
-                          className={`h-4.5 w-4.5 ${isActive ? 'text-petrol' : 'text-white/40 group-hover:text-white/70'}`}
+                          className={`h-4.5 w-4.5 ${isActive ? 'text-primaria' : 'text-texto-sub group-hover:text-texto'}`}
                         />
                         {item.label}
                       </>
@@ -103,24 +103,24 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="mt-8 border-t border-white/10 pt-4">
-        <p className="eyebrow mb-2.5 px-1 !text-white/40">Métricas-chave</p>
+      <div className="mt-8 border-t border-borda pt-4">
+        <p className="rotulo mb-2 px-1">Métricas-chave</p>
         <ul className="space-y-1.5 px-1">
           <li className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-white/70">TMA</span>
-            <span className="font-mono text-[11px] text-white/40">
+            <span className="text-apoio font-semibold text-texto">TMA</span>
+            <span className="text-apoio text-texto-sub">
               {formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.
             </span>
           </li>
           <li className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-white/70">TIR</span>
-            <span className="font-mono text-[11px] text-white/40">
+            <span className="text-apoio font-semibold text-texto">TIR</span>
+            <span className="text-apoio text-texto-sub">
               {formatPercent(METRICAS_VIABILIDADE.tir, 1)} a.a.
             </span>
           </li>
           <li className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-white/70">VPL</span>
-            <span className="font-mono text-[11px] text-white/40">
+            <span className="text-apoio font-semibold text-texto">VPL</span>
+            <span className="text-apoio text-texto-sub">
               {formatBRLCompact(METRICAS_VIABILIDADE.vpl)}
             </span>
           </li>
@@ -132,7 +132,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="no-print hidden w-64 shrink-0 flex-col bg-sidebar px-4 py-7 lg:flex">
+    <aside className="no-print sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-borda bg-barra px-4 py-8 lg:flex">
       <SidebarContent />
     </aside>
   )

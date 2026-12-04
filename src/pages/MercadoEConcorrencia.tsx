@@ -5,31 +5,31 @@ import { formatNumber, formatPercent } from '../format'
 
 function ConcorrenteCard({ c }: { c: (typeof CONCORRENTES)[number] }) {
   return (
-    <article className="flex flex-col rounded-lg border border-rule bg-surface p-5">
+    <article className="flex flex-col rounded-card border border-borda-card bg-superficie p-5">
       <div className="mb-3">
-        <p className="eyebrow">{c.fundacao} · {c.modelo}</p>
-        <h3 className="mt-1 text-sm font-bold text-ink">{c.nome}</h3>
+        <p className="rotulo">{c.fundacao} · {c.modelo}</p>
+        <h3 className="mt-1 text-apoio font-bold text-texto">{c.nome}</h3>
       </div>
-      <dl className="space-y-2 text-[12px]">
+      <dl className="space-y-2 text-apoio">
         <div>
-          <dt className="font-semibold text-ink">Preço</dt>
-          <dd className="text-muted">{c.precos}</dd>
+          <dt className="font-semibold text-texto">Preço</dt>
+          <dd className="text-texto-sub">{c.precos}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-ink">Horário</dt>
-          <dd className="text-muted">{c.horario}</dd>
+          <dt className="font-semibold text-texto">Horário</dt>
+          <dd className="text-texto-sub">{c.horario}</dd>
         </div>
       </dl>
       <ul className="mt-3 space-y-1.5">
         {c.diferenciais.map((d) => (
-          <li key={d} className="flex gap-2 text-[12px] leading-relaxed text-muted">
-            <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-petrol" aria-hidden />
+          <li key={d} className="flex gap-2 text-apoio leading-relaxed text-texto-sub">
+            <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-primaria" aria-hidden />
             {d}
           </li>
         ))}
       </ul>
       {c.observacoes && (
-        <p className="mt-3 rounded-md bg-ember-soft px-3 py-2 text-[11px] leading-relaxed text-ember-ink">
+        <p className="mt-3 rounded-controle bg-primaria-suave px-3 py-2 text-apoio leading-relaxed text-primaria-forte">
           {c.observacoes}
         </p>
       )}
@@ -49,35 +49,35 @@ function SwotGrid() {
   }
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[720px] border-collapse text-left text-apoio">
         <caption className="sr-only">Matriz SWOT comparativa entre concorrentes e a proposta</caption>
         <thead>
-          <tr className="border-b border-rule">
+          <tr className="border-b border-borda-card">
             <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="eyebrow block">Atributo</span>
+              <span className="rotulo block">Atributo</span>
             </th>
             {cols.map((id) => (
               <th key={id} scope="col" className="px-3 py-2.5 text-center align-bottom">
-                <span className={`eyebrow block ${id === 'proposta' ? '!text-petrol' : ''}`}>{labels[id]}</span>
+                <span className={`rotulo block ${id === 'proposta' ? '!text-primaria' : ''}`}>{labels[id]}</span>
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {SWOT_ATRIBUTOS.map((attr) => (
-            <tr key={attr} className="border-b border-rule-soft last:border-0">
-              <td className="px-3 py-2.5 text-[12px] font-medium text-ink">{attr}</td>
+            <tr key={attr} className="border-b border-borda last:border-0">
+              <td className="px-3 py-2.5 text-apoio font-medium text-texto">{attr}</td>
               {cols.map((id) => {
                 const value = SWOT_GRID[attr][id]
                 const isForca = value === 'Força'
                 return (
                   <td key={id} className="px-3 py-2.5 text-center">
                     <span
-                      className="inline-flex items-center justify-center rounded-sm px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em]"
+                      className="inline-flex items-center justify-center rounded-marca px-2 py-1 text-apoio font-medium uppercase"
                       style={
                         isForca
-                          ? { backgroundColor: 'var(--color-petrol-soft)', color: 'var(--color-petrol)' }
-                          : { backgroundColor: 'var(--color-ember-soft)', color: 'var(--color-ember-ink)' }
+                          ? { backgroundColor: 'var(--primaria-suave)', color: 'var(--primaria)' }
+                          : { backgroundColor: 'var(--primaria-suave)', color: 'var(--primaria-forte)' }
                       }
                     >
                       {value}
@@ -108,44 +108,44 @@ function FermiBuildup() {
     { label: 'Ciclos turísticos/mês', value: formatNumber(FERMI.ciclosTuristicosPorMes) },
   ]
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div>
-        <p className="eyebrow mb-2">Demanda local (moradores)</p>
-        <ul className="divide-y divide-rule-soft">
+        <p className="rotulo mb-2">Demanda local (moradores)</p>
+        <ul className="divide-y divide-borda">
           {rows.map((r) => (
             <li key={r.label} className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[12px] text-muted">{r.label}</span>
-              <span className="tnum shrink-0 font-mono text-[12px] font-semibold text-ink">{r.value}</span>
+              <span className="text-apoio text-texto-sub">{r.label}</span>
+              <span className="shrink-0 text-apoio font-semibold text-texto">{r.value}</span>
             </li>
           ))}
         </ul>
       </div>
       <div>
-        <p className="eyebrow mb-2">Demanda transiente (turismo)</p>
-        <ul className="divide-y divide-rule-soft">
+        <p className="rotulo mb-2">Demanda transiente (turismo)</p>
+        <ul className="divide-y divide-borda">
           {rowsTurismo.map((r) => (
             <li key={r.label} className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[12px] text-muted">{r.label}</span>
-              <span className="tnum shrink-0 font-mono text-[12px] font-semibold text-ink">{r.value}</span>
+              <span className="text-apoio text-texto-sub">{r.label}</span>
+              <span className="shrink-0 text-apoio font-semibold text-texto">{r.value}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="lg:col-span-2 rounded-md bg-paper p-4">
+      <div className="lg:col-span-2 rounded-controle bg-fundo p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="eyebrow mb-1">Mercado potencial total</p>
-            <p className="tnum font-mono text-lg font-bold text-ink">
+            <p className="rotulo mb-1">Mercado potencial total</p>
+            <p className="text-subtitulo font-bold text-texto">
               {formatNumber(FERMI.totalCiclosPotenciaisPorMes)} ciclos/mês
             </p>
           </div>
           <div>
-            <p className="eyebrow mb-1">Market share alvo</p>
-            <p className="tnum font-mono text-lg font-bold text-ink">{formatPercent(FERMI.marketShareAlvo, 0)}</p>
+            <p className="rotulo mb-1">Market share alvo</p>
+            <p className="text-subtitulo font-bold text-texto">{formatPercent(FERMI.marketShareAlvo, 0)}</p>
           </div>
           <div>
-            <p className="eyebrow mb-1">Ciclos da unidade</p>
-            <p className="tnum font-mono text-lg font-bold text-petrol">
+            <p className="rotulo mb-1">Ciclos da unidade</p>
+            <p className="text-subtitulo font-bold text-primaria">
               ~{formatNumber(FERMI.ciclosUnidadePorMes)}/mês (~{FERMI.ciclosUnidadePorDia}/dia)
             </p>
           </div>
@@ -159,7 +159,7 @@ export function MercadoEConcorrencia() {
   return (
     <>
       <PageHeader
-        eyebrow="Rio Vermelho, Salvador/BA"
+        rotulo="Rio Vermelho, Salvador/BA"
         title="Mercado e Concorrência"
         subtitle="Cinco concorrentes diretos no bairro, dimensionamento de mercado por estimativa de Fermi e análise SWOT"
       />
@@ -169,7 +169,7 @@ export function MercadoEConcorrencia() {
             title="Concorrentes diretos"
             subtitle="Duas franquias (BubbleBox, 60 Minutos) e três negócios independentes no Rio Vermelho."
           />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {CONCORRENTES.map((c) => (
               <ConcorrenteCard key={c.id} c={c} />
             ))}

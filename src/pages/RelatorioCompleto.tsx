@@ -27,11 +27,11 @@ function Secao({
 }) {
   return (
     <section className={`space-y-4 ${quebrarPagina ? 'print-page-break' : ''}`}>
-      <h2 className="border-b-2 border-ink pb-2 text-lg font-bold tracking-[-0.01em] text-ink">
-        <span className="mr-2 font-mono text-petrol">{numero}</span>
+      <h2 className="border-b-2 border-borda-forte pb-2 text-subtitulo font-bold text-texto">
+        <span className="mr-2 text-primaria">{numero}</span>
         {titulo}
       </h2>
-      <div className="space-y-3 text-[13px] leading-relaxed text-ink/85">{children}</div>
+      <div className="space-y-3 text-apoio leading-relaxed text-texto-2">{children}</div>
     </section>
   )
 }
@@ -45,11 +45,11 @@ function TabelaSimples({
 }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] border-collapse text-left text-[12px]">
+      <table className="w-full min-w-[420px] border-collapse text-left text-apoio">
         <thead>
-          <tr className="border-b border-ink/40">
+          <tr className="border-b border-borda-forte">
             {headers.map((h, i) => (
-              <th key={h} scope="col" className={`px-2 py-2 font-semibold text-ink ${i > 0 ? 'text-right' : ''}`}>
+              <th key={h} scope="col" className={`px-2 py-2 font-semibold text-texto ${i > 0 ? 'text-right' : ''}`}>
                 {h}
               </th>
             ))}
@@ -57,9 +57,9 @@ function TabelaSimples({
         </thead>
         <tbody>
           {rows.map((row, ri) => (
-            <tr key={ri} className="border-b border-rule-soft last:border-0">
+            <tr key={ri} className="border-b border-borda last:border-0">
               {row.map((cell, ci) => (
-                <td key={ci} className={`px-2 py-1.5 ${ci > 0 ? 'tnum text-right font-mono' : ''} text-ink/85`}>
+                <td key={ci} className={`px-2 py-1.5 ${ci > 0 ? ' text-right ' : ''} text-texto-2`}>
                   {cell}
                 </td>
               ))}
@@ -77,14 +77,14 @@ export function RelatorioCompleto() {
   return (
     <>
       <PageHeader
-        eyebrow="Documento completo, pronto para exportação"
+        rotulo="Documento completo, pronto para exportação"
         title="Relatório do Estudo de Viabilidade"
         subtitle="Versão aprimorada e reconciliada do trabalho acadêmico original — clique em 'Exportar PDF' e use 'Salvar como PDF' na caixa de impressão do navegador."
         actions={
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print flex items-center gap-1.5 rounded-md bg-ink px-3.5 py-2 text-[12px] font-semibold text-paper transition-opacity hover:opacity-90"
+            className="no-print flex items-center gap-1.5 rounded-controle bg-ink px-3.5 py-2 text-apoio font-semibold text-paper transition-opacity hover:opacity-90"
           >
             <PrinterIcon className="h-4 w-4" />
             Exportar PDF
@@ -93,18 +93,18 @@ export function RelatorioCompleto() {
       />
 
       <main className="mx-auto max-w-3xl space-y-12 px-6 py-10 pb-24 lg:px-10 lg:pb-10">
-        <header className="space-y-2 border-b-4 border-ink pb-6">
-          <p className="eyebrow">Estudo de viabilidade econômico-financeira</p>
-          <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] text-ink">
+        <header className="space-y-2 border-b-4 border-borda-forte pb-6">
+          <p className="rotulo">Estudo de viabilidade econômico-financeira</p>
+          <h1 className="text-numero-chave font-bold leading-tight text-texto">
             Lavanderia Self-Service — Franquia {FRANQUIA_INFO.nome}
             <br />
             {LOCALIZACAO.bairro}, {LOCALIZACAO.cidade}
           </h1>
-          <p className="text-[13px] text-muted">
+          <p className="text-apoio text-texto-sub">
             {LOCALIZACAO.endereco}. Horizonte de análise: {PREMISSAS.horizonteAnos} anos. Regime tributário:{' '}
             {PREMISSAS.regimeTributario} (CNAE {PREMISSAS.cnae}).
           </p>
-          <p className="font-mono text-[11px] text-muted">
+          <p className="text-apoio text-texto-sub">
             Baseado no trabalho acadêmico "Avaliação do Projeto: Lavanderia Self-Service" (UFBA, disciplina
             ADM154) — valores reconciliados e recalculados por fórmulas vivas (ver Seção 2).
           </p>
@@ -124,7 +124,7 @@ export function RelatorioCompleto() {
             {formatPercent(m.metricas.tir, 1)} a.a. — substancialmente acima da TMA — e recupera o capital
             investido em {formatYears(m.metricas.paybackSimplesAnos)} (payback simples) ou{' '}
             {formatYears(m.metricas.paybackDescontadoAnos)} (payback descontado). O projeto é considerado{' '}
-            <strong className="font-semibold text-ink">viável</strong>, com uma margem de segurança
+            <strong className="font-semibold text-texto">viável</strong>, com uma margem de segurança
             operacional confortável: a demanda projetada para o Ano 1 ({formatNumber(m.capacidade.clientesProjetadosAno1)}{' '}
             clientes/ano) opera a {formatPercent(m.capacidade.taxaUtilizacaoAno1)} da capacidade máxima
             instalada, enquanto o ponto de equilíbrio requer apenas {formatPercent(m.pontoEquilibrio.taxaUtilizacao)}{' '}
@@ -172,34 +172,34 @@ export function RelatorioCompleto() {
           </p>
           <ol className="list-decimal space-y-2 pl-5">
             <li>
-              <strong className="font-semibold text-ink">Clientes/ano arrastado com o IPCA.</strong> A
+              <strong className="font-semibold text-texto">Clientes/ano arrastado com o IPCA.</strong> A
               planilha original reajustava a base de clientes pela mesma fórmula usada para o ticket médio,
               fazendo a demanda crescer artificialmente todo ano. Corrigido: clientes/ano é constante em{' '}
               {formatNumber(m.capacidade.clientesProjetadosAno1)} do Ano 1 ao Ano 5.
             </li>
             <li>
-              <strong className="font-semibold text-ink">Aluguel pesquisado, mas nunca lançado.</strong> O
+              <strong className="font-semibold text-texto">Aluguel pesquisado, mas nunca lançado.</strong> O
               Anexo I do estudo original registra um aluguel de R$ 5.000,00/mês para o espaço, nunca
               incorporado às tabelas de custos fixos. Incorporado aqui.
             </li>
             <li>
-              <strong className="font-semibold text-ink">Capacidade máxima subestimada em uma nota isolada.</strong>{' '}
+              <strong className="font-semibold text-texto">Capacidade máxima subestimada em uma nota isolada.</strong>{' '}
               Usamos a derivação explícita do ciclo operacional (10 ciclos/dia/máquina × 3 máquinas × 360
               dias = {formatNumber(m.capacidade.maximaClientesAno)} clientes/ano), não os 20.520 de uma nota
               isolada inconsistente com o resto do texto.
             </li>
             <li>
-              <strong className="font-semibold text-ink">Capital de giro sem o aluguel.</strong> A linha "6
+              <strong className="font-semibold text-texto">Capital de giro sem o aluguel.</strong> A linha "6
               meses de custos fixos" do capital de giro não havia incorporado o aluguel corrigido no item 2
               — investimento total corrigido de R$ 277.082,07 para {formatBRL(m.investimentoTotal)}.
             </li>
             <li>
-              <strong className="font-semibold text-ink">CAPM com prêmio de risco de mercado negativo.</strong>{' '}
+              <strong className="font-semibold text-texto">CAPM com prêmio de risco de mercado negativo.</strong>{' '}
               Rm (13,00%) menor que Rf (14,50%) produzia um ERP negativo. Substituído por um ERP explícito
               de +4,50% a.a., elevando o WACC/TMA para {formatPercent(m.custoCapital.wacc, 2)} a.a.
             </li>
             <li>
-              <strong className="font-semibold text-ink">Juros do financiamento contados duas vezes.</strong>{' '}
+              <strong className="font-semibold text-texto">Juros do financiamento contados duas vezes.</strong>{' '}
               O fluxo original deduzia juros do BNB e ainda descontava ao WACC — que já embute o custo da
               dívida. Corrigido para um fluxo FCFF (sem juros); a estrutura de capital afeta o resultado
               apenas via WACC.
@@ -223,7 +223,7 @@ export function RelatorioCompleto() {
             headers={['Custos fixos mensais (Ano 1)', 'Valor (R$)']}
             rows={CUSTOS_FIXOS_MENSAIS.map((c) => [c.item, formatBRLValue(c.valor)])}
           />
-          <p className="text-[12px] text-muted">
+          <p className="text-apoio text-texto-sub">
             Total de custos fixos mensais: {formatBRL(CUSTOS_FIXOS_MENSAIS.reduce((s, c) => s + c.valor, 0))}{' '}
             (já com a verba de aluguel incorporada — ver Seção 2, correção 2).
           </p>
@@ -270,7 +270,7 @@ export function RelatorioCompleto() {
               ]
             })}
           />
-          <p className="text-[12px] text-muted">
+          <p className="text-apoio text-texto-sub">
             Mesmo no cenário pessimista (demanda 15% menor, aluguel R$ 1.000/mês mais caro, IPCA de 7% a.a.
             e prêmio de risco maior), o projeto permanece viável — um indicador de robustez frente a
             revisões anteriores deste painel, cuja TIR de ponto único (sem faixa de cenários) escondia o

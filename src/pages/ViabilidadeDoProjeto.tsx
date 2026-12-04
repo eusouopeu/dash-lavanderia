@@ -12,30 +12,30 @@ function SaldoAcumuladoTable() {
     return acc
   }, [])
   return (
-    <table className="w-full border-collapse text-left text-sm">
+    <table className="w-full border-collapse text-left text-apoio">
       <thead>
-        <tr className="border-b border-rule">
+        <tr className="border-b border-borda-card">
           <th scope="col" className="px-3 py-2.5 align-bottom">
-            <span className="eyebrow block">Ano</span>
+            <span className="rotulo block">Ano</span>
           </th>
           <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="eyebrow block">FCL (R$)</span>
+            <span className="rotulo block">FCL (R$)</span>
           </th>
           <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="eyebrow block">Saldo acumulado (R$)</span>
+            <span className="rotulo block">Saldo acumulado (R$)</span>
           </th>
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.ano} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-            <td className="px-3 py-2.5 text-[13px] font-medium text-ink">Ano {r.ano}</td>
-            <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+          <tr key={r.ano} className="border-b border-borda last:border-0 hover:bg-fundo">
+            <td className="px-3 py-2.5 text-apoio font-medium text-texto">Ano {r.ano}</td>
+            <td className="px-3 py-2.5 text-right text-apoio text-texto">
               {formatBRLValue(r.fcl)}
             </td>
             <td
-              className="tnum px-3 py-2.5 text-right font-mono text-[13px] font-semibold"
-              style={{ color: r.acumulado >= 0 ? 'var(--color-petrol)' : 'var(--color-ember)' }}
+              className="px-3 py-2.5 text-right text-apoio font-semibold"
+              style={{ color: r.acumulado >= 0 ? 'var(--primaria)' : 'var(--serie-4)' }}
             >
               {formatBRLValue(r.acumulado)}
             </td>
@@ -50,16 +50,16 @@ export function ViabilidadeDoProjeto() {
   return (
     <>
       <PageHeader
-        eyebrow="Métricas de avaliação"
+        rotulo="Métricas de avaliação"
         title="Viabilidade do Projeto"
         subtitle={`Payback, VPL e TIR — todos verificados numericamente contra o fluxo de caixa e a TMA de ${formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.`}
       />
       <main className="mx-auto max-w-4xl space-y-10 px-6 py-8 pb-24 lg:px-10 lg:pb-10">
-        <section className="flex items-start gap-4 rounded-lg border border-petrol/30 bg-petrol-soft p-5">
-          <CheckCircleIcon className="mt-0.5 h-6 w-6 shrink-0 text-petrol" aria-hidden />
+        <section className="flex items-start gap-4 rounded-card border border-primaria-linha bg-primaria-suave p-5">
+          <CheckCircleIcon className="mt-0.5 h-6 w-6 shrink-0 text-primaria" aria-hidden />
           <div>
-            <p className="text-sm font-bold text-ink">Projeto viável</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink/80">
+            <p className="text-apoio font-bold text-texto">Projeto viável</p>
+            <p className="mt-1 text-apoio leading-relaxed text-texto-2">
               A TIR estimada ({formatPercent(METRICAS_VIABILIDADE.tir, 1)} a.a.) é muito superior à TMA do
               projeto ({formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.), o VPL é positivo e o capital
               investido retorna em {formatYears(METRICAS_VIABILIDADE.paybackDescontadoAnos)} — mesmo pelo
@@ -68,7 +68,7 @@ export function ViabilidadeDoProjeto() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <KpiCard
             label="Payback simples"
             value={formatYears(METRICAS_VIABILIDADE.paybackSimplesAnos)}
@@ -96,21 +96,21 @@ export function ViabilidadeDoProjeto() {
 
         <section className="space-y-4">
           <SectionHeader title="Leitura das métricas" subtitle="O que cada indicador diz sobre o projeto." />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <Panel title="Payback">
-              <p className="text-[13px] leading-relaxed text-muted">
+              <p className="text-apoio leading-relaxed text-texto-sub">
                 Indica recuperação do investimento pouco depois do Ano 2, mesmo descontando o capital
                 pela TMA — rápido para um investimento deste porte.
               </p>
             </Panel>
             <Panel title="VPL">
-              <p className="text-[13px] leading-relaxed text-muted">
+              <p className="text-apoio leading-relaxed text-texto-sub">
                 Positivo e expressivo: o projeto gera valor muito além de remunerar o capital investido à
                 taxa mínima de atratividade.
               </p>
             </Panel>
             <Panel title="TIR">
-              <p className="text-[13px] leading-relaxed text-muted">
+              <p className="text-apoio leading-relaxed text-texto-sub">
                 Muito acima da TMA ({formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.), sugerindo retorno esperado substancialmente superior ao
                 custo de capital do projeto.
               </p>

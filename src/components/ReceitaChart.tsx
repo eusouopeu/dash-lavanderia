@@ -1,6 +1,7 @@
 import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { FLUXO_CAIXA, type FluxoAno } from '../data'
 import { AXIS_TICK, CHART_CURSOR, CHART_EMBER, CHART_PETROL, CHART_RULE } from './chart-theme'
+import { Legenda } from './padrao'
 
 interface Row {
   ano: number
@@ -21,12 +22,12 @@ function ChartTooltip({
   const receita = payload.find((p) => p.dataKey === 'receita')?.value ?? 0
   const clientes = payload.find((p) => p.dataKey === 'clientes')?.value ?? 0
   return (
-    <div className="rounded-md border border-rule bg-surface px-3 py-2 shadow-[0_4px_16px_rgba(23,23,23,0.08)]">
-      <p className="eyebrow mb-1.5">Ano {label}</p>
-      <p className="tnum font-mono text-[12px] font-semibold text-ink">
+    <div className="rounded-controle border border-borda-card bg-superficie px-3 py-2 text-apoio shadow-camada">
+      <p className="mb-1 font-semibold text-texto">Ano {label}</p>
+      <p className="text-apoio font-semibold text-texto">
         {receita.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })}
       </p>
-      <p className="tnum font-mono text-[11px] text-muted">{clientes.toLocaleString('pt-BR')} clientes</p>
+      <p className="text-apoio text-texto-sub">{clientes.toLocaleString('pt-BR')} clientes</p>
     </div>
   )
 }
@@ -41,6 +42,8 @@ export function ReceitaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?: n
     }))
 
   return (
+    <>
+    <Legenda itens={[{ nome: 'Receita', cor: CHART_PETROL }, { nome: 'Clientes no ano', cor: CHART_EMBER }]} />
     <ResponsiveContainer width="100%" height={height}>
       <ComposedChart data={data} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
         <CartesianGrid stroke={CHART_RULE} vertical={false} />
@@ -55,9 +58,10 @@ export function ReceitaChart({ height = 260, fluxo = FLUXO_CAIXA }: { height?: n
         />
         <YAxis yAxisId="right" orientation="right" tick={AXIS_TICK} tickLine={false} axisLine={false} width={40} />
         <Tooltip cursor={{ fill: CHART_CURSOR }} content={<ChartTooltip />} />
-        <Bar yAxisId="left" dataKey="receita" fill={CHART_PETROL} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+        <Bar yAxisId="left" dataKey="receita" fill={CHART_PETROL} radius={[4, 4, 0, 0]} isAnimationActive={false} />
         <Line yAxisId="right" type="monotone" dataKey="clientes" stroke={CHART_EMBER} strokeWidth={2} dot={{ r: 3 }} />
       </ComposedChart>
     </ResponsiveContainer>
+    </>
   )
 }

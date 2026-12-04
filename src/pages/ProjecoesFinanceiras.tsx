@@ -30,28 +30,28 @@ function FluxoTable() {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[760px] border-collapse text-left text-apoio">
         <caption className="sr-only">Fluxo de caixa livre do projeto, ano a ano</caption>
         <thead>
-          <tr className="border-b border-rule">
+          <tr className="border-b border-borda-card">
             <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="eyebrow block">Linha</span>
+              <span className="rotulo block">Linha</span>
             </th>
             {FLUXO_CAIXA.map((f) => (
               <th key={f.ano} scope="col" className="px-3 py-2.5 align-bottom text-right">
-                <span className="eyebrow block">Ano {f.ano}</span>
+                <span className="rotulo block">Ano {f.ano}</span>
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-              <td className="whitespace-nowrap px-3 py-2 text-[12px] font-medium text-ink">{row.label}</td>
+            <tr key={row.label} className="border-b border-borda last:border-0 hover:bg-fundo">
+              <td className="whitespace-nowrap px-3 py-2 text-apoio font-medium text-texto">{row.label}</td>
               {FLUXO_CAIXA.map((f) => {
                 const v = f[row.key] as number | null
                 return (
-                  <td key={f.ano} className="tnum px-3 py-2 text-right font-mono text-[12px] text-ink/80">
+                  <td key={f.ano} className="px-3 py-2 text-right text-apoio text-texto-2">
                     {v === null
                       ? '—'
                       : row.isCurrency
@@ -62,10 +62,10 @@ function FluxoTable() {
               })}
             </tr>
           ))}
-          <tr className="border-t-2 border-ink">
-            <td className="px-3 py-3 text-[13px] font-bold text-ink">FLUXO DE CAIXA LIVRE — FCL (R$)</td>
+          <tr className="border-t-2 border-borda-forte">
+            <td className="px-3 py-3 text-apoio font-bold text-texto">FLUXO DE CAIXA LIVRE — FCL (R$)</td>
             {FLUXO_CAIXA.map((f) => (
-              <td key={f.ano} className="tnum px-3 py-3 text-right font-mono text-[13px] font-bold text-ink">
+              <td key={f.ano} className="px-3 py-3 text-right text-apoio font-bold text-texto">
                 {formatBRLValue(f.fcl)}
               </td>
             ))}
@@ -78,28 +78,28 @@ function FluxoTable() {
 
 function MargemTable() {
   return (
-    <table className="w-full border-collapse text-left text-sm">
+    <table className="w-full border-collapse text-left text-apoio">
       <thead>
-        <tr className="border-b border-rule">
+        <tr className="border-b border-borda-card">
           <th scope="col" className="px-3 py-2.5 align-bottom">
-            <span className="eyebrow block">Ano</span>
+            <span className="rotulo block">Ano</span>
           </th>
           <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="eyebrow block">MC unitária (R$)</span>
+            <span className="rotulo block">MC unitária (R$)</span>
           </th>
           <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-            <span className="eyebrow block">% da receita (IMC)</span>
+            <span className="rotulo block">% da receita (IMC)</span>
           </th>
         </tr>
       </thead>
       <tbody>
         {MARGEM_CONTRIBUICAO_UNITARIA.map((m) => (
-          <tr key={m.ano} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-            <td className="px-3 py-2.5 text-[13px] font-medium text-ink">Ano {m.ano}</td>
-            <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+          <tr key={m.ano} className="border-b border-borda last:border-0 hover:bg-fundo">
+            <td className="px-3 py-2.5 text-apoio font-medium text-texto">Ano {m.ano}</td>
+            <td className="px-3 py-2.5 text-right text-apoio text-texto">
               {formatBRLValue(m.valor)}
             </td>
-            <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-muted">
+            <td className="px-3 py-2.5 text-right text-apoio text-texto-sub">
               {formatPercent(m.percentReceita, 2)}
             </td>
           </tr>
@@ -113,7 +113,7 @@ export function ProjecoesFinanceiras() {
   return (
     <>
       <PageHeader
-        eyebrow="5 anos de operação"
+        rotulo="5 anos de operação"
         title="Projeções Financeiras"
         subtitle="Fluxo de caixa livre, crescimento de receita, margem de contribuição e utilização de capacidade"
       />
@@ -123,7 +123,7 @@ export function ProjecoesFinanceiras() {
             title="Fluxo de caixa livre do projeto"
             subtitle="Linha a linha, do ticket médio ao FCL — Tabela 13 do estudo, valores consolidados."
           />
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Panel title="FCL por ano">
               <FluxoCaixaChart />
             </Panel>
@@ -137,7 +137,7 @@ export function ProjecoesFinanceiras() {
           <Panel title="Demonstrativo completo, ano a ano">
             <FluxoTable />
           </Panel>
-          <p className="text-[11px] leading-relaxed text-muted">
+          <p className="text-apoio leading-relaxed text-texto-sub">
             Clientes/ano é mantido constante em 8.851 do Ano 1 ao Ano 5: a planilha original arrastava essa
             célula junto com o reajuste inflacionário do ticket médio, fazendo a base de clientes crescer
             todo ano sem justificativa de mercado — apenas o ticket médio (reajustado pelo IPCA) deveria
@@ -150,27 +150,27 @@ export function ProjecoesFinanceiras() {
             title="Margem de contribuição"
             subtitle={`Ticket médio Ano 1: lavagem ${formatBRL(TICKET_MEDIO_ANO1.lavagem)} + secagem ${formatBRL(TICKET_MEDIO_ANO1.secagem)} = ${formatBRL(TICKET_MEDIO_ANO1.total)}/cliente, reajustado pelo IPCA (5,16% a.a.) nos anos seguintes.`}
           />
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Panel title="Margem de contribuição unitária">
               <MargemTable />
             </Panel>
             <Panel title="Decomposição do custo variável (Ano 1)">
-              <ul className="divide-y divide-rule-soft">
-                <li className="flex items-center justify-between py-2.5 text-[13px]">
-                  <span className="text-muted">CSP lavagem</span>
-                  <span className="tnum font-mono font-semibold text-ink">{formatBRL(CSP_ANO1.cspLavagem)}</span>
+              <ul className="divide-y divide-borda">
+                <li className="flex items-center justify-between py-2.5 text-apoio">
+                  <span className="text-texto-sub">CSP lavagem</span>
+                  <span className="font-semibold text-texto">{formatBRL(CSP_ANO1.cspLavagem)}</span>
                 </li>
-                <li className="flex items-center justify-between py-2.5 text-[13px]">
-                  <span className="text-muted">CSP secagem</span>
-                  <span className="tnum font-mono font-semibold text-ink">{formatBRL(CSP_ANO1.cspSecagem)}</span>
+                <li className="flex items-center justify-between py-2.5 text-apoio">
+                  <span className="text-texto-sub">CSP secagem</span>
+                  <span className="font-semibold text-texto">{formatBRL(CSP_ANO1.cspSecagem)}</span>
                 </li>
-                <li className="flex items-center justify-between py-2.5 text-[13px]">
-                  <span className="text-muted">Taxa de cartão</span>
-                  <span className="tnum font-mono font-semibold text-ink">{formatPercent(CSP_ANO1.taxaCartao, 2)}</span>
+                <li className="flex items-center justify-between py-2.5 text-apoio">
+                  <span className="text-texto-sub">Taxa de cartão</span>
+                  <span className="font-semibold text-texto">{formatPercent(CSP_ANO1.taxaCartao, 2)}</span>
                 </li>
-                <li className="flex items-center justify-between py-2.5 text-[13px]">
-                  <span className="text-muted">Simples Nacional</span>
-                  <span className="tnum font-mono font-semibold text-ink">{formatPercent(CSP_ANO1.simplesNacional, 2)}</span>
+                <li className="flex items-center justify-between py-2.5 text-apoio">
+                  <span className="text-texto-sub">Simples Nacional</span>
+                  <span className="font-semibold text-texto">{formatPercent(CSP_ANO1.simplesNacional, 2)}</span>
                 </li>
               </ul>
             </Panel>
@@ -195,10 +195,10 @@ export function ProjecoesFinanceiras() {
                 value={PONTO_EQUILIBRIO.clientesBreakeven}
                 max={CAPACIDADE.maximaClientesAno}
                 valueLabel={`${formatNumber(PONTO_EQUILIBRIO.clientesBreakeven)} / ${formatNumber(CAPACIDADE.maximaClientesAno)} (${formatPercent(PONTO_EQUILIBRIO.taxaUtilizacao)})`}
-                color="var(--color-ember)"
+                color="var(--serie-4)"
               />
             </div>
-            <p className="mt-5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-5 text-apoio leading-relaxed text-texto-sub">
               Capacidade "lavagem + secagem" recalculada em {formatNumber(CAPACIDADE.maximaClientesAno)}{' '}
               clientes/ano (10 ciclos/dia/máquina — seção 2.8 do estudo, não os 20.520 de uma nota isolada
               da Tabela 13). Ponto de equilíbrio: gastos fixos anuais ÷ margem de contribuição unitária do

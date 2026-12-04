@@ -15,8 +15,8 @@ function getStoredTheme(): Theme | null {
 }
 
 function applyTheme(theme: Theme | null) {
-  if (theme) document.documentElement.setAttribute('data-theme', theme)
-  else document.documentElement.removeAttribute('data-theme')
+  if (theme) document.documentElement.setAttribute('data-tema', theme === 'dark' ? 'escuro' : 'claro')
+  else document.documentElement.removeAttribute('data-tema')
 }
 
 /** Alterna entre claro/escuro/automático (segue o sistema). Persiste a
@@ -45,9 +45,9 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
       title={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-      className="flex h-8 w-8 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-sidebar-fg"
+      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria"
     >
-      {isDark ? <SunIcon className="h-4.5 w-4.5" /> : <MoonIcon className="h-4.5 w-4.5" />}
+      {isDark ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
     </button>
   )
 }

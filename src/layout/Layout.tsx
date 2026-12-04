@@ -4,7 +4,7 @@ import { Sidebar } from './Sidebar'
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen bg-paper">
+    <div className="flex min-h-screen bg-fundo">
       <a href="#main-content" className="skip-link">
         Pular para o conteúdo
       </a>

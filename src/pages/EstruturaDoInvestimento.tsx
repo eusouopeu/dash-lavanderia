@@ -18,13 +18,13 @@ import { formatBRL, formatBRLCompact, formatBRLValue, formatPercent } from '../f
 
 function InvestmentBreakdownBar() {
   const items = [
-    { label: 'Gastos pré-operacionais', value: GASTOS_PRE_OPERACIONAIS.total, color: 'var(--color-ember)' },
-    { label: 'Ativos fixos', value: TOTAL_ATIVOS_FIXOS, color: 'var(--color-petrol)' },
-    { label: 'Capital de giro inicial', value: CAPITAL_DE_GIRO.total, color: '#171717' },
+    { label: 'Gastos pré-operacionais', value: GASTOS_PRE_OPERACIONAIS.total, color: 'var(--serie-4)' },
+    { label: 'Ativos fixos', value: TOTAL_ATIVOS_FIXOS, color: 'var(--serie-3)' },
+    { label: 'Capital de giro inicial', value: CAPITAL_DE_GIRO.total, color: 'var(--serie-2)' },
   ]
   return (
     <div>
-      <div className="flex h-8 overflow-hidden rounded-md">
+      <div className="flex h-8 overflow-hidden rounded-controle">
         {items.map((it) => (
           <div
             key={it.label}
@@ -34,11 +34,11 @@ function InvestmentBreakdownBar() {
       </div>
       <ul className="mt-3 space-y-1.5">
         {items.map((it) => (
-          <li key={it.label} className="flex items-center gap-2 text-[12px]">
+          <li key={it.label} className="flex items-center gap-2 text-apoio">
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: it.color }} />
-            <span className="text-muted">{it.label}</span>
-            <span className="tnum ml-auto font-mono font-semibold text-ink">{formatBRL(it.value)}</span>
-            <span className="tnum w-12 shrink-0 text-right font-mono text-[11px] text-muted">
+            <span className="text-texto-sub">{it.label}</span>
+            <span className="ml-auto font-semibold text-texto">{formatBRL(it.value)}</span>
+            <span className="w-12 shrink-0 text-right text-apoio text-texto-sub">
               {formatPercent(it.value / INVESTIMENTO_TOTAL)}
             </span>
           </li>
@@ -51,50 +51,50 @@ function InvestmentBreakdownBar() {
 function AtivosFixosTable() {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[640px] border-collapse text-left text-apoio">
         <caption className="sr-only">Investimentos em ativos fixos</caption>
         <thead>
-          <tr className="border-b border-rule">
+          <tr className="border-b border-borda-card">
             <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="eyebrow block">Equipamento</span>
+              <span className="rotulo block">Equipamento</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Qtd.</span>
+              <span className="rotulo block">Qtd.</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Preço unit. (R$)</span>
+              <span className="rotulo block">Preço unit. (R$)</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Total (R$)</span>
+              <span className="rotulo block">Total (R$)</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Vida útil</span>
+              <span className="rotulo block">Vida útil</span>
             </th>
           </tr>
         </thead>
         <tbody>
           {ATIVOS_FIXOS.map((item) => (
-            <tr key={item.equipamento} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-              <td className="px-3 py-2.5 text-[13px] text-ink">{item.equipamento}</td>
-              <td className="tnum px-3 py-2.5 text-right font-mono text-[12px] text-ink/80">{item.qtd}</td>
-              <td className="tnum px-3 py-2.5 text-right font-mono text-[12px] text-ink/80">
+            <tr key={item.equipamento} className="border-b border-borda last:border-0 hover:bg-fundo">
+              <td className="px-3 py-2.5 text-apoio text-texto">{item.equipamento}</td>
+              <td className="px-3 py-2.5 text-right text-apoio text-texto-2">{item.qtd}</td>
+              <td className="px-3 py-2.5 text-right text-apoio text-texto-2">
                 {formatBRLValue(item.precoUnit)}
               </td>
-              <td className="tnum px-3 py-2.5 text-right font-mono text-[12px] font-semibold text-ink">
+              <td className="px-3 py-2.5 text-right text-apoio font-semibold text-texto">
                 {formatBRLValue(item.total)}
               </td>
-              <td className="tnum px-3 py-2.5 text-right font-mono text-[12px] text-ink/80">
+              <td className="px-3 py-2.5 text-right text-apoio text-texto-2">
                 {item.vidaUtilAnos} anos
               </td>
             </tr>
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-ink">
-            <td className="px-3 py-3 text-[13px] font-semibold text-ink">TOTAL</td>
+          <tr className="border-t-2 border-borda-forte">
+            <td className="px-3 py-3 text-apoio font-semibold text-texto">TOTAL</td>
             <td />
             <td />
-            <td className="tnum px-3 py-3 text-right font-mono text-[13px] font-bold text-ink">
+            <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(TOTAL_ATIVOS_FIXOS)}
             </td>
             <td />
@@ -113,16 +113,16 @@ function CapitalDeGiroTable() {
     { label: 'Fundo de contingência', value: CAPITAL_DE_GIRO.fundoContingencia },
   ]
   return (
-    <ul className="divide-y divide-rule-soft">
+    <ul className="divide-y divide-borda">
       {rows.map((r) => (
         <li key={r.label} className="flex items-center justify-between gap-3 py-2.5">
-          <span className="text-[13px] text-muted">{r.label}</span>
-          <span className="tnum font-mono text-[13px] font-semibold text-ink">{formatBRL(r.value)}</span>
+          <span className="text-apoio text-texto-sub">{r.label}</span>
+          <span className="text-apoio font-semibold text-texto">{formatBRL(r.value)}</span>
         </li>
       ))}
       <li className="flex items-center justify-between gap-3 pt-3">
-        <span className="text-[13px] font-semibold text-ink">Total</span>
-        <span className="tnum font-mono text-[13px] font-bold text-ink">{formatBRL(CAPITAL_DE_GIRO.total)}</span>
+        <span className="text-apoio font-semibold text-texto">Total</span>
+        <span className="text-apoio font-bold text-texto">{formatBRL(CAPITAL_DE_GIRO.total)}</span>
       </li>
     </ul>
   )
@@ -131,32 +131,32 @@ function CapitalDeGiroTable() {
 function CustosFixosMensaisTable() {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[420px] border-collapse text-left text-apoio">
         <caption className="sr-only">Custos fixos mensais, Ano 1</caption>
         <thead>
-          <tr className="border-b border-rule">
+          <tr className="border-b border-borda-card">
             <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="eyebrow block">Item</span>
+              <span className="rotulo block">Item</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Valor mensal (R$)</span>
+              <span className="rotulo block">Valor mensal (R$)</span>
             </th>
           </tr>
         </thead>
         <tbody>
           {CUSTOS_FIXOS_MENSAIS.map((item) => (
-            <tr key={item.item} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-              <td className="px-3 py-2.5 text-[13px] text-ink">{item.item}</td>
-              <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] font-semibold text-ink">
+            <tr key={item.item} className="border-b border-borda last:border-0 hover:bg-fundo">
+              <td className="px-3 py-2.5 text-apoio text-texto">{item.item}</td>
+              <td className="px-3 py-2.5 text-right text-apoio font-semibold text-texto">
                 {formatBRLValue(item.valor)}
               </td>
             </tr>
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-ink">
-            <td className="px-3 py-3 text-[13px] font-bold text-ink">TOTAL</td>
-            <td className="tnum px-3 py-3 text-right font-mono text-[13px] font-bold text-ink">
+          <tr className="border-t-2 border-borda-forte">
+            <td className="px-3 py-3 text-apoio font-bold text-texto">TOTAL</td>
+            <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(TOTAL_CUSTOS_FIXOS_MENSAIS)}
             </td>
           </tr>
@@ -173,21 +173,21 @@ function BalancoPatrimonialTable() {
   )
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[560px] border-collapse text-left text-apoio">
         <caption className="sr-only">Balanço patrimonial do Ano 0</caption>
         <thead>
-          <tr className="border-b border-rule">
+          <tr className="border-b border-borda-card">
             <th scope="col" className="px-3 py-2.5 align-bottom">
-              <span className="eyebrow block">Ativo</span>
+              <span className="rotulo block">Ativo</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Valor (R$)</span>
+              <span className="rotulo block">Valor (R$)</span>
             </th>
-            <th scope="col" className="px-3 py-2.5 align-bottom border-l border-rule pl-4">
-              <span className="eyebrow block">Passivo + patrimônio líquido</span>
+            <th scope="col" className="px-3 py-2.5 align-bottom border-l border-borda-card pl-4">
+              <span className="rotulo block">Passivo + patrimônio líquido</span>
             </th>
             <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-              <span className="eyebrow block">Valor (R$)</span>
+              <span className="rotulo block">Valor (R$)</span>
             </th>
           </tr>
         </thead>
@@ -196,15 +196,15 @@ function BalancoPatrimonialTable() {
             const ativo = BALANCO_PATRIMONIAL_ANO0.ativos[i]
             const passivo = BALANCO_PATRIMONIAL_ANO0.passivoPatrimonioLiquido[i]
             return (
-              <tr key={i} className="border-b border-rule-soft last:border-0 hover:bg-paper/60">
-                <td className="px-3 py-2.5 text-[13px] text-ink">{ativo?.label ?? ''}</td>
-                <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+              <tr key={i} className="border-b border-borda last:border-0 hover:bg-fundo">
+                <td className="px-3 py-2.5 text-apoio text-texto">{ativo?.label ?? ''}</td>
+                <td className="px-3 py-2.5 text-right text-apoio text-texto">
                   {ativo ? formatBRLValue(ativo.valor) : ''}
                 </td>
-                <td className="border-l border-rule-soft px-3 py-2.5 pl-4 text-[13px] text-ink">
+                <td className="border-l border-borda px-3 py-2.5 pl-4 text-apoio text-texto">
                   {passivo?.label ?? ''}
                 </td>
-                <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+                <td className="px-3 py-2.5 text-right text-apoio text-texto">
                   {passivo ? formatBRLValue(passivo.valor) : ''}
                 </td>
               </tr>
@@ -212,15 +212,15 @@ function BalancoPatrimonialTable() {
           })}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-ink">
-            <td className="px-3 py-3 text-[13px] font-bold text-ink">TOTAL ATIVO</td>
-            <td className="tnum px-3 py-3 text-right font-mono text-[13px] font-bold text-ink">
+          <tr className="border-t-2 border-borda-forte">
+            <td className="px-3 py-3 text-apoio font-bold text-texto">TOTAL ATIVO</td>
+            <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(BALANCO_PATRIMONIAL_ANO0.totalAtivos)}
             </td>
-            <td className="border-l border-ink px-3 py-3 pl-4 text-[13px] font-bold text-ink">
+            <td className="border-l border-borda-forte px-3 py-3 pl-4 text-apoio font-bold text-texto">
               TOTAL PASSIVO + PL
             </td>
-            <td className="tnum px-3 py-3 text-right font-mono text-[13px] font-bold text-ink">
+            <td className="px-3 py-3 text-right text-apoio font-bold text-texto">
               {formatBRLValue(BALANCO_PATRIMONIAL_ANO0.totalPassivoPL)}
             </td>
           </tr>
@@ -234,12 +234,12 @@ export function EstruturaDoInvestimento() {
   return (
     <>
       <PageHeader
-        eyebrow="Ano 0 — balanço patrimonial"
+        rotulo="Ano 0 — balanço patrimonial"
         title="Estrutura do Investimento"
         subtitle={`Como os ${formatBRL(INVESTIMENTO_TOTAL)} do investimento inicial se dividem, e de onde vem o financiamento`}
       />
       <main className="mx-auto max-w-5xl space-y-10 px-6 py-8 pb-24 lg:px-10 lg:pb-10">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           <KpiCard label="Investimento total" value={formatBRLCompact(INVESTIMENTO_TOTAL)} accent="ink" />
           <KpiCard
             label="Financiamento — dívida (30%)"
@@ -255,7 +255,7 @@ export function EstruturaDoInvestimento() {
         </div>
 
         <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <KpiCard
               label="WACC / TMA do projeto"
               value={formatPercent(CUSTO_CAPITAL.wacc, 2)}
@@ -278,7 +278,7 @@ export function EstruturaDoInvestimento() {
               icon={<BuildingOffice2Icon className="h-4 w-4" />}
             />
           </div>
-          <p className="text-[11px] leading-relaxed text-muted">
+          <p className="text-apoio leading-relaxed text-texto-sub">
             CAPM: Rf = 14,50% (Selic abr/2026) · ERP (prêmio de risco de mercado) = +4,50% a.a. · βL = 1,29
             (via Hamada) · CRP Brasil = 3,24% · prêmio de liquidez para pequenas empresas +4,00% ·
             deflacionado pelo IPCA (4,39%). O estudo original usava Rm − Rf com Rm = 13,00% &lt; Rf = 14,50%,
@@ -304,7 +304,7 @@ export function EstruturaDoInvestimento() {
           />
           <Panel title={`Investimentos em ativos fixos · Total ${formatBRL(TOTAL_ATIVOS_FIXOS)}`}>
             <AtivosFixosTable />
-            <p className="mt-4 text-[11px] leading-relaxed text-muted">
+            <p className="mt-4 text-apoio leading-relaxed text-texto-sub">
               O valor total supera em 12,99% a estimativa divulgada pela franqueadora (R$ 165.000,00) —
               atribuído pelos autores à inflação e ao reajuste de preços entre a divulgação da franquia e
               a coleta de preços do estudo.
@@ -319,7 +319,7 @@ export function EstruturaDoInvestimento() {
           />
           <Panel title={`Custos fixos mensais · Total ${formatBRL(TOTAL_CUSTOS_FIXOS_MENSAIS)}`}>
             <CustosFixosMensaisTable />
-            <p className="mt-4 text-[11px] leading-relaxed text-muted">
+            <p className="mt-4 text-apoio leading-relaxed text-texto-sub">
               O estudo original pesquisou um aluguel de R$ 5.000,00/mês para o espaço (Anexo I) mas nunca o
               incluiu nas tabelas de custos fixos. Incorporado aqui, reajustado pelo IPCA nos anos
               seguintes — ver "Fontes e Metodologia".
@@ -327,27 +327,27 @@ export function EstruturaDoInvestimento() {
           </Panel>
         </section>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Panel title={`Capital de giro inicial · ${formatBRL(CAPITAL_DE_GIRO.total)}`}>
             <CapitalDeGiroTable />
           </Panel>
           <Panel title={`Gastos pré-operacionais · ${formatBRL(GASTOS_PRE_OPERACIONAIS.total)}`}>
-            <ul className="divide-y divide-rule-soft">
+            <ul className="divide-y divide-borda">
               <li className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-[13px] text-muted">Legalização e licenciamento</span>
-                <span className="tnum font-mono text-[13px] font-semibold text-ink">
+                <span className="text-apoio text-texto-sub">Legalização e licenciamento</span>
+                <span className="text-apoio font-semibold text-texto">
                   {formatBRL(GASTOS_PRE_OPERACIONAIS.legalizacaoLicenciamento)}
                 </span>
               </li>
               <li className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-[13px] text-muted">Estrutura, projetos e obra (container + engenharia)</span>
-                <span className="tnum font-mono text-[13px] font-semibold text-ink">
+                <span className="text-apoio text-texto-sub">Estrutura, projetos e obra (container + engenharia)</span>
+                <span className="text-apoio font-semibold text-texto">
                   {formatBRL(GASTOS_PRE_OPERACIONAIS.estruturaProjetosObra)}
                 </span>
               </li>
               <li className="flex items-center justify-between gap-3 pt-3">
-                <span className="text-[13px] font-semibold text-ink">Total</span>
-                <span className="tnum font-mono text-[13px] font-bold text-ink">
+                <span className="text-apoio font-semibold text-texto">Total</span>
+                <span className="text-apoio font-bold text-texto">
                   {formatBRL(GASTOS_PRE_OPERACIONAIS.total)}
                 </span>
               </li>

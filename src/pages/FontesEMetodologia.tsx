@@ -7,7 +7,7 @@ export function FontesEMetodologia() {
   return (
     <>
       <PageHeader
-        eyebrow="Como ler os números"
+        rotulo="Como ler os números"
         title="Fontes e Metodologia"
         subtitle="Premissas do estudo, tratamento dado às inconsistências da fonte original e a lista de referências"
       />
@@ -20,27 +20,27 @@ export function FontesEMetodologia() {
           <Panel title="Premissas gerais">
             <ul className="space-y-3">
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-petrol" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primaria" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
                   Horizonte de análise: {PREMISSAS.horizonteAnos} anos.
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-petrol" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primaria" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
                   Regime tributário: {PREMISSAS.regimeTributario}, CNAE {PREMISSAS.cnae}.
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-petrol" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primaria" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
                   Faturamento anual médio estimado: aproximadamente R$ 246.000,00 — enquadra o negócio como
                   microempresa (ME).
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-petrol" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primaria" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
                   Não há funcionários fixos — o modelo é self-service; a gestão é remota pelo proprietário,
                   com contratação pontual de limpeza e manutenção.
                 </p>
@@ -55,7 +55,7 @@ export function FontesEMetodologia() {
             subtitle="O documento acadêmico-base contém inconsistências internas entre parágrafos e tabelas."
           />
           <Panel title="Reconciliação de valores">
-            <p className="text-[13px] leading-relaxed text-muted">
+            <p className="text-apoio leading-relaxed text-texto-sub">
               O estudo original, um trabalho acadêmico da UFBA (disciplina ADM154), recalcula alguns
               valores em tabelas posteriores sem atualizar os parágrafos anteriores que os citam — por
               exemplo, capital de giro, custos fixos mensais, TMA, payback, VPL e TIR aparecem com mais de
@@ -67,7 +67,7 @@ export function FontesEMetodologia() {
             </p>
           </Panel>
           <Panel title="Correção: erro de arrasto de fórmula em Clientes/ano">
-            <p className="text-[13px] leading-relaxed text-muted">
+            <p className="text-apoio leading-relaxed text-texto-sub">
               A planilha original reajustava a coluna "Clientes/ano" do fluxo de caixa pela mesma taxa de
               inflação (IPCA, 5,16% a.a.) usada para reajustar o ticket médio — um erro de arrastar a
               fórmula do Ano 1 até o Ano 5 na célula errada. O número de clientes é uma projeção de demanda
@@ -83,7 +83,7 @@ export function FontesEMetodologia() {
             </p>
           </Panel>
           <Panel title="Correção: aluguel do espaço, pesquisado mas nunca lançado nos custos fixos">
-            <p className="text-[13px] leading-relaxed text-muted">
+            <p className="text-apoio leading-relaxed text-texto-sub">
               Depois da correção acima, a TIR do projeto (78,4% a.a.) ainda soava alta demais frente à TMA
               (11,19% a.a.). O motivo: o Anexo I do estudo original registra uma entrevista com a
               proprietária de uma lavanderia self-service real, informando um aluguel de R$ 2.000,00 —
@@ -98,7 +98,7 @@ export function FontesEMetodologia() {
               concorrentes citados no próprio estudo (BubbleBox: payback 18–24 meses, margem até 60%; 60
               Minutos: payback 12–18 meses, margem 50%).
             </p>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">
+            <p className="mt-3 text-apoio leading-relaxed text-texto-sub">
               Também foi corrigida a capacidade máxima instalada (lavagem + secagem): o estudo original usa
               20.520 clientes/ano numa nota isolada da Tabela 13 ("gargalo secadora: 19 ciclos/máq/dia"),
               mas a descrição do ciclo operacional (seção 2.8) deriva explicitamente "10 ciclos diários por
@@ -108,16 +108,16 @@ export function FontesEMetodologia() {
             </p>
           </Panel>
           <Panel title="4ª revisão: capital de giro, CAPM, dupla contagem de juros e base de capacidade">
-            <p className="text-[13px] leading-relaxed text-muted">
+            <p className="text-apoio leading-relaxed text-texto-sub">
               Quatro correções adicionais, agora implementadas como fórmulas vivas em <code>model.ts</code>{' '}
               em vez de números digitados (o que também é o que torna o Painel de Cenários possível — ver
               "Painel de Cenários" no menu):
             </p>
             <ul className="mt-3 space-y-3">
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
-                  <strong className="font-semibold text-ink">Capital de giro sem o aluguel.</strong> A linha
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-destaque" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
+                  <strong className="font-semibold text-texto">Capital de giro sem o aluguel.</strong> A linha
                   "6 meses de custos fixos" do capital de giro continuava usando os custos fixos SEM o
                   aluguel (R$ 1.902,40 × 6 = R$ 11.414,40) — um resíduo da correção anterior, que só havia
                   chegado ao Fluxo de Caixa, não ao capital de giro. Corrigido para R$ 41.414,40 (com
@@ -125,9 +125,9 @@ export function FontesEMetodologia() {
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
-                  <strong className="font-semibold text-ink">CAPM com prêmio de risco de mercado negativo.</strong>{' '}
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-destaque" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
+                  <strong className="font-semibold text-texto">CAPM com prêmio de risco de mercado negativo.</strong>{' '}
                   O estudo original usava Rm = 13,00% &lt; Rf = 14,50% (Selic), produzindo um ERP negativo: o
                   beta alavancado de 1,29 reduzia o custo do capital próprio em vez de aumentá-lo — o oposto
                   do que o CAPM deveria fazer para um negócio mais arriscado que a carteira de mercado.
@@ -138,9 +138,9 @@ export function FontesEMetodologia() {
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
-                  <strong className="font-semibold text-ink">Juros do BNB contados duas vezes.</strong> O
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-destaque" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
+                  <strong className="font-semibold text-texto">Juros do BNB contados duas vezes.</strong> O
                   fluxo original deduzia os juros do financiamento ("Juros BNB") para chegar ao FCO e, na
                   sequência, descontava o resultado ao WACC — que já embute o custo da dívida (Kdr) na sua
                   composição. É dupla contagem do custo do capital de terceiros. O fluxo agora é um FCFF
@@ -151,9 +151,9 @@ export function FontesEMetodologia() {
                 </p>
               </li>
               <li className="flex gap-3">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
-                <p className="text-[13px] leading-relaxed text-muted">
-                  <strong className="font-semibold text-ink">Ponto de equilíbrio em base diferente da utilização projetada.</strong>{' '}
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-destaque" aria-hidden />
+                <p className="text-apoio leading-relaxed text-texto-sub">
+                  <strong className="font-semibold text-texto">Ponto de equilíbrio em base diferente da utilização projetada.</strong>{' '}
                   A utilização projetada (81,95%) usava a capacidade combinada lavagem + secagem (10.800
                   clientes/ano), mas o ponto de equilíbrio usava a margem de contribuição "somente lavagem"
                   contra a capacidade "somente lavagem" (9.720 ciclos/ano) — duas bases diferentes lado a
@@ -164,7 +164,7 @@ export function FontesEMetodologia() {
                 </p>
               </li>
             </ul>
-            <p className="mt-4 text-[13px] leading-relaxed text-muted">
+            <p className="mt-4 text-apoio leading-relaxed text-texto-sub">
               O efeito combinado das quatro correções: VPL de R$ 347,6 mil para {formatBRL(MODELO_BASE.metricas.vpl)}
               , TIR de 50,9% para {formatPercent(MODELO_BASE.metricas.tir, 1)} a.a., e payback
               simples/descontado de 1,83/2,15 para {formatYears(MODELO_BASE.metricas.paybackSimplesAnos)} /{' '}
@@ -181,23 +181,23 @@ export function FontesEMetodologia() {
             title="Referências"
             subtitle="Fontes institucionais e de mercado citadas no estudo original."
           />
-          <ul className="space-y-4 rounded-lg border border-rule bg-surface p-5">
+          <ul className="space-y-4 rounded-card border border-borda-card bg-superficie p-5">
             {REFERENCIAS.map((r) => (
-              <li key={r.url} className="border-l-2 border-rule pl-4 transition-colors hover:border-petrol">
-                <p className="text-[13px] leading-relaxed text-ink">
+              <li key={r.url} className="border-l-2 border-borda-card pl-4 transition-colors hover:border-primaria">
+                <p className="text-apoio leading-relaxed text-texto">
                   <strong className="font-semibold">{r.autor}.</strong> {r.titulo}
                   {r.complemento ? ` — ${r.complemento}` : ''}. Disponível em:{' '}
                   <a
                     href={r.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="break-all text-petrol underline decoration-petrol/40 underline-offset-[3px] transition-colors hover:decoration-petrol"
+                    className="break-all text-primaria underline decoration-primaria-linha underline-offset-[3px] transition-colors hover:decoration-primaria"
                   >
                     {r.url}
                   </a>
                   .
                 </p>
-                {r.nota && <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-muted">{r.nota}</p>}
+                {r.nota && <p className="mt-1.5 text-apoio leading-relaxed text-texto-sub">{r.nota}</p>}
               </li>
             ))}
           </ul>

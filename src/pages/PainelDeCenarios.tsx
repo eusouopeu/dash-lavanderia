@@ -80,17 +80,17 @@ const SLIDERS: SliderConfig[] = [
 function ScenarioRow({ premissas, destaque }: { premissas: Premissas; destaque?: boolean }) {
   const m = useMemo(() => calcularModelo(premissas), [premissas])
   return (
-    <tr className={`border-b border-rule-soft last:border-0 ${destaque ? 'bg-petrol-soft/40' : ''}`}>
-      <td className="px-3 py-2.5 text-[13px] font-semibold text-ink">{premissas.nome}</td>
-      <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">{formatBRLCompact(m.metricas.vpl)}</td>
-      <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">{formatPercent(m.metricas.tir, 1)}</td>
-      <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+    <tr className={`border-b border-borda last:border-0 ${destaque ? 'bg-primaria-suave' : ''}`}>
+      <td className="px-3 py-2.5 text-apoio font-semibold text-texto">{premissas.nome}</td>
+      <td className="px-3 py-2.5 text-right text-apoio text-texto">{formatBRLCompact(m.metricas.vpl)}</td>
+      <td className="px-3 py-2.5 text-right text-apoio text-texto">{formatPercent(m.metricas.tir, 1)}</td>
+      <td className="px-3 py-2.5 text-right text-apoio text-texto">
         {formatYears(m.metricas.paybackSimplesAnos)}
       </td>
-      <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-ink">
+      <td className="px-3 py-2.5 text-right text-apoio text-texto">
         {formatYears(m.metricas.paybackDescontadoAnos)}
       </td>
-      <td className="tnum px-3 py-2.5 text-right font-mono text-[13px] text-muted">
+      <td className="px-3 py-2.5 text-right text-apoio text-texto-sub">
         {formatPercent(m.custoCapital.wacc, 2)}
       </td>
     </tr>
@@ -113,14 +113,14 @@ export function PainelDeCenarios() {
   return (
     <>
       <PageHeader
-        eyebrow="Explore as premissas"
+        rotulo="Explore as premissas"
         title="Painel de Cenários"
         subtitle="Três cenários prontos (pessimista, base, otimista) e sliders para construir o seu — tudo recalculado ao vivo pelas mesmas fórmulas do modelo."
         actions={
           <button
             type="button"
             onClick={() => aplicarPreset(PREMISSAS_BASE)}
-            className="flex items-center gap-1.5 rounded-md border border-rule px-3 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:bg-paper"
+            className="flex items-center gap-1.5 rounded-controle border border-borda-card px-3 py-1.5 text-apoio font-semibold text-texto transition-colors hover:bg-fundo"
           >
             <ArrowPathIcon className="h-3.5 w-3.5" />
             Restaurar caso-base
@@ -142,12 +142,12 @@ export function PainelDeCenarios() {
                   key={cenario.nome}
                   type="button"
                   onClick={() => aplicarPreset(cenario)}
-                  className={`rounded-lg border p-4 text-left transition-colors ${
-                    ativo ? 'border-petrol bg-petrol-soft' : 'border-rule bg-surface hover:border-petrol/50'
+                  className={`rounded-card border p-4 text-left transition-colors ${
+                    ativo ? 'border-primaria bg-primaria-suave' : 'border-borda-card bg-superficie hover:border-primaria-linha'
                   }`}
                 >
-                  <p className="text-[13px] font-bold text-ink">{cenario.nome}</p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted">{cenario.descricao}</p>
+                  <p className="text-apoio font-bold text-texto">{cenario.nome}</p>
+                  <p className="mt-1.5 text-apoio leading-relaxed text-texto-sub">{cenario.descricao}</p>
                 </button>
               )
             })}
@@ -155,26 +155,26 @@ export function PainelDeCenarios() {
 
           <Panel title="Comparação dos três cenários">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[560px] border-collapse text-left text-apoio">
                 <thead>
-                  <tr className="border-b border-rule">
+                  <tr className="border-b border-borda-card">
                     <th scope="col" className="px-3 py-2.5 align-bottom">
-                      <span className="eyebrow block">Cenário</span>
+                      <span className="rotulo block">Cenário</span>
                     </th>
                     <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="eyebrow block">VPL</span>
+                      <span className="rotulo block">VPL</span>
                     </th>
                     <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="eyebrow block">TIR</span>
+                      <span className="rotulo block">TIR</span>
                     </th>
                     <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="eyebrow block">Payback simples</span>
+                      <span className="rotulo block">Payback simples</span>
                     </th>
                     <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="eyebrow block">Payback descontado</span>
+                      <span className="rotulo block">Payback descontado</span>
                     </th>
                     <th scope="col" className="px-3 py-2.5 align-bottom text-right">
-                      <span className="eyebrow block">WACC</span>
+                      <span className="rotulo block">WACC</span>
                     </th>
                   </tr>
                 </thead>
@@ -198,7 +198,7 @@ export function PainelDeCenarios() {
             }
           />
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Panel title="Premissas">
               <div className="space-y-5">
                 {SLIDERS.map((config) => {
@@ -206,10 +206,10 @@ export function PainelDeCenarios() {
                   return (
                     <div key={config.key}>
                       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                        <label htmlFor={`slider-${config.key}`} className="text-[12px] font-medium text-ink">
+                        <label htmlFor={`slider-${config.key}`} className="text-apoio font-medium text-texto">
                           {config.label}
                         </label>
-                        <span className="tnum font-mono text-[12px] font-semibold text-petrol">
+                        <span className="text-apoio font-semibold text-primaria">
                           {config.format(value)}
                         </span>
                       </div>
@@ -254,7 +254,7 @@ export function PainelDeCenarios() {
             </div>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-muted">
+          <p className="text-apoio leading-relaxed text-texto-sub">
             Referência do caso-base: VPL {formatBRLCompact(MODELO_BASE.metricas.vpl)}, TIR{' '}
             {formatPercent(MODELO_BASE.metricas.tir, 1)}, payback simples{' '}
             {formatYears(MODELO_BASE.metricas.paybackSimplesAnos)}. Todas as fórmulas usadas aqui são as

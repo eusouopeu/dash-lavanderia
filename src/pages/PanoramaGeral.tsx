@@ -21,14 +21,14 @@ export function PanoramaGeral() {
   return (
     <>
       <PageHeader
-        eyebrow="Estudo de viabilidade econômico-financeira"
+        rotulo="Estudo de viabilidade econômico-financeira"
         title="Lavanderia Self-Service — Rio Vermelho"
         subtitle={`Franquia ${FRANQUIA_INFO.nome}, dentro do estacionamento RedeMix, ${LOCALIZACAO.endereco.split(',').slice(-3).join(',').trim()}`}
         meta="Horizonte de análise: 5 anos · valores consolidados e reconciliados a partir do estudo original"
       />
 
-      <main className="space-y-5 px-6 py-6 pb-24 lg:px-10 lg:pb-8">
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <main className="space-y-6 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
+        <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-5">
           <KpiCard
             label="Investimento total"
             value={formatBRLCompact(INVESTIMENTO_TOTAL)}
@@ -48,6 +48,7 @@ export function PanoramaGeral() {
             value={formatPercent(METRICAS_VIABILIDADE.tir, 1)}
             detail="Muito acima da TMA do projeto"
             accent="petrol"
+            destaque
             icon={<ArrowTrendingUpIcon className="h-4 w-4" />}
           />
           <KpiCard
@@ -66,7 +67,7 @@ export function PanoramaGeral() {
           />
         </section>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Panel
             title="Fluxo de Caixa Livre do Projeto"
             note="Barras: FCL do exercício · linha: FCL acumulado. Ano 0 é negativo (investimento inicial)."
@@ -76,31 +77,31 @@ export function PanoramaGeral() {
           </Panel>
 
           <Panel title="O negócio em resumo">
-            <dl className="space-y-4 text-[13px] leading-relaxed text-ink">
+            <dl className="space-y-4 text-apoio leading-relaxed text-texto">
               <div>
-                <dt className="eyebrow mb-1">Modelo</dt>
-                <dd className="text-muted">
+                <dt className="rotulo mb-1">Modelo</dt>
+                <dd className="text-texto-sub">
                   Franquia {FRANQUIA_INFO.nome} — rede internacional com origem argentina (1981), no
                   Brasil desde {FRANQUIA_INFO.brasilDesde}, {FRANQUIA_INFO.unidadesBrasil} unidades.
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow mb-1">Localização</dt>
-                <dd className="text-muted">
+                <dt className="rotulo mb-1">Localização</dt>
+                <dd className="text-texto-sub">
                   Estacionamento RedeMix, Rua Oswaldo Cruz, {LOCALIZACAO.bairro}, {LOCALIZACAO.cidade} —
                   mesmo espaço de um McDonald's e a ~10 min de uma academia Selfit.
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow mb-1">Formato</dt>
-                <dd className="text-muted">
+                <dt className="rotulo mb-1">Formato</dt>
+                <dd className="text-texto-sub">
                   Unidade em container de {LOCALIZACAO.area}, self-service, ciclo completo de lavagem +
                   secagem em ~{LOCALIZACAO.cicloDuracaoMin} minutos.
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow mb-1">Veredito</dt>
-                <dd className="font-semibold text-petrol">
+                <dt className="rotulo mb-1">Veredito</dt>
+                <dd className="font-semibold text-primaria">
                   Projeto viável: TIR ({formatPercent(METRICAS_VIABILIDADE.tir, 1)} a.a.) muito superior à
                   TMA ({formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.), com payback descontado de{' '}
                   {formatYears(METRICAS_VIABILIDADE.paybackDescontadoAnos)}.
