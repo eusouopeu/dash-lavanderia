@@ -9,7 +9,7 @@ export const CHART_NEGATIVO = 'var(--serie-1)'
 export const CHART_INK = 'var(--serie-4)'
 
 export const AXIS_TICK = {
-  fontSize: 12,
-  fill: CHART_MUTED,
+  fontSize: 14,
+  fill: 'var(--texto-2)',
   fontFamily: 'IBM Plex Mono, ui-monospace, monospace',
 } as const
