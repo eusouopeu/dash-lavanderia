@@ -57,7 +57,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <div className="mb-9 flex items-start justify-between gap-2 px-1">
         <div>
-          <p className="rotulo">Estudo de viabilidade</p>
+          <p className="rotulo rotulo-barra">Estudo de viabilidade</p>
           <p className="mt-2 text-corpo font-semibold leading-tight text-texto">
             Lavanderia Self-Service
             <br />
