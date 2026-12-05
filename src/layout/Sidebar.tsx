@@ -71,7 +71,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <nav className="flex flex-1 flex-col gap-7">
         {SECTIONS.map((section) => (
           <div key={section.title}>
-            <p className="rotulo mb-2 px-1">{section.title}</p>
+            <p className="rotulo rotulo-barra mb-2 px-1">{section.title}</p>
             <ul className="space-y-0.5">
               {section.items.map((item) => (
                 <li key={item.to}>
@@ -104,7 +104,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-8 border-t border-borda pt-4">
-        <p className="rotulo mb-2 px-1">Métricas-chave</p>
+        <p className="rotulo rotulo-barra mb-2 px-1">Métricas-chave</p>
         <ul className="space-y-1.5 px-1">
           <li className="flex items-center justify-between gap-2">
             <span className="text-apoio font-semibold text-texto">TMA</span>

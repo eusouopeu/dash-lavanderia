@@ -29,7 +29,7 @@ function ChartTooltip({
   if (!active || !payload?.length) return null
   const fcl = payload[0]?.value ?? 0
   return (
-    <div className="rounded-controle border border-borda-card bg-superficie px-3 py-2 text-apoio shadow-camada">
+    <div className="rounded-controle border border-borda-card bg-superficie px-3 py-2 text-micro shadow-camada">
       <p className="mb-1 font-semibold text-texto">Ano {label}</p>
       <p className="text-apoio font-semibold text-texto">
         {fcl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })}
