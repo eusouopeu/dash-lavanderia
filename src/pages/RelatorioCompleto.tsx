@@ -85,7 +85,7 @@ export function RelatorioCompleto() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print flex items-center gap-1.5 rounded-controle bg-ink px-3.5 py-2 text-apoio font-semibold text-paper transition-opacity hover:opacity-90"
+            className="toque no-print flex h-controle items-center gap-1.5 rounded-controle bg-primaria px-controle-x text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte"
           >
             <PrinterIcon className="h-4 w-4" />
             Exportar PDF

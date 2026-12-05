@@ -121,7 +121,7 @@ export function PainelDeCenarios() {
           <button
             type="button"
             onClick={() => aplicarPreset(PREMISSAS_BASE)}
-            className="flex items-center gap-1.5 rounded-controle border border-borda-card px-3 py-1.5 text-apoio font-semibold text-texto transition-colors hover:bg-fundo"
+            className="toque flex h-controle items-center gap-1.5 rounded-controle border border-borda-forte bg-superficie px-controle-x text-apoio font-semibold text-texto transition-colors hover:bg-fundo"
           >
             <ArrowPathIcon className="h-3.5 w-3.5" />
             Restaurar caso-base
