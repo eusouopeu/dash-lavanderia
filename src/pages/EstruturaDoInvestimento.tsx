@@ -293,7 +293,7 @@ export function EstruturaDoInvestimento() {
             title="Composição do investimento"
             subtitle="Gastos pré-operacionais, ativos fixos e capital de giro inicial somam o investimento total."
           />
-          <Panel title="Distribuição do investimento total">
+          <Panel title="Distribuição do investimento total" textura="pontos-a">
             <InvestmentBreakdownBar />
           </Panel>
         </section>

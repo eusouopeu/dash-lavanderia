@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Cartao, Info } from './padrao'
+import { Cartao, Info, type Textura } from './padrao'
 
 /* Cartão de painel: título em semibold e a explicação atrás do "i" (a fonte dos dados fica visível). */
 export function Panel({
@@ -8,16 +8,18 @@ export function Panel({
   children,
   className = '',
   action,
+  textura,
 }: {
   title: string
   note?: string
   children: ReactNode
   className?: string
   action?: ReactNode
+  textura?: Textura
 }) {
   const fonte = note && /^fonte/i.test(note)
   return (
-    <Cartao className={`p-6 ${className}`}>
+    <Cartao textura={textura} className={`p-6 ${className}`}>
       <section>
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">

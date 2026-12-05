@@ -73,6 +73,7 @@ export function PanoramaGeral() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Panel
               title="Fluxo de Caixa Livre do Projeto"
+            textura="pontos-a"
               note="Barras: FCL do exercício · linha: FCL acumulado. Ano 0 é negativo (investimento inicial)."
               className="lg:col-span-2"
             >

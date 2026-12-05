@@ -127,7 +127,7 @@ export function ProjecoesFinanceiras() {
             subtitle="Linha a linha, do ticket médio ao FCL — Tabela 13 do estudo, valores consolidados."
           />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Panel title="FCL por ano">
+            <Panel title="FCL por ano" textura="pontos-b">
               <FluxoCaixaChart />
             </Panel>
             <Panel
