@@ -6,7 +6,7 @@ import {
   BuildingOffice2Icon,
 } from '@heroicons/react/24/outline'
 import { KpiCard } from '../components/KpiCard'
-import { Panel } from '../components/Panel'
+import { Panel, SectionHeader } from '../components/Panel'
 import { FluxoCaixaChart } from '../components/FluxoCaixaChart'
 import { PageHeader } from '../layout/PageHeader'
 import {
@@ -68,49 +68,52 @@ export function PanoramaGeral() {
           />
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Panel
-            title="Fluxo de Caixa Livre do Projeto"
-            note="Barras: FCL do exercício · linha: FCL acumulado. Ano 0 é negativo (investimento inicial)."
-            className="lg:col-span-2"
-          >
-            <FluxoCaixaChart />
-          </Panel>
+        <section className="space-y-4">
+          <SectionHeader title="Fluxo de caixa e o negócio em resumo" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Panel
+              title="Fluxo de Caixa Livre do Projeto"
+              note="Barras: FCL do exercício · linha: FCL acumulado. Ano 0 é negativo (investimento inicial)."
+              className="lg:col-span-2"
+            >
+              <FluxoCaixaChart />
+            </Panel>
 
-          <Panel title="O negócio em resumo">
-            <dl className="space-y-4 text-apoio leading-relaxed text-texto">
-              <div>
-                <dt className="rotulo mb-1">Modelo</dt>
-                <dd className="text-texto-sub">
-                  Franquia {FRANQUIA_INFO.nome} — rede internacional com origem argentina (1981), no
-                  Brasil desde {FRANQUIA_INFO.brasilDesde}, {FRANQUIA_INFO.unidadesBrasil} unidades.
-                </dd>
-              </div>
-              <div>
-                <dt className="rotulo mb-1">Localização</dt>
-                <dd className="text-texto-sub">
-                  Estacionamento RedeMix, Rua Oswaldo Cruz, {LOCALIZACAO.bairro}, {LOCALIZACAO.cidade} —
-                  mesmo espaço de um McDonald's e a ~10 min de uma academia Selfit.
-                </dd>
-              </div>
-              <div>
-                <dt className="rotulo mb-1">Formato</dt>
-                <dd className="text-texto-sub">
-                  Unidade em container de {LOCALIZACAO.area}, self-service, ciclo completo de lavagem +
-                  secagem em ~{LOCALIZACAO.cicloDuracaoMin} minutos.
-                </dd>
-              </div>
-              <div>
-                <dt className="rotulo mb-1">Veredito</dt>
-                <dd className="font-semibold text-primaria">
-                  Projeto viável: TIR ({formatPercent(METRICAS_VIABILIDADE.tir, 1)} a.a.) muito superior à
-                  TMA ({formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.), com payback descontado de{' '}
-                  {formatYears(METRICAS_VIABILIDADE.paybackDescontadoAnos)}.
-                </dd>
-              </div>
-            </dl>
-          </Panel>
-        </div>
+            <Panel title="O negócio em resumo">
+              <dl className="space-y-4 text-apoio leading-relaxed text-texto">
+                <div>
+                  <dt className="rotulo mb-1">Modelo</dt>
+                  <dd className="text-texto-sub">
+                    Franquia {FRANQUIA_INFO.nome} — rede internacional com origem argentina (1981), no
+                    Brasil desde {FRANQUIA_INFO.brasilDesde}, {FRANQUIA_INFO.unidadesBrasil} unidades.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="rotulo mb-1">Localização</dt>
+                  <dd className="text-texto-sub">
+                    Estacionamento RedeMix, Rua Oswaldo Cruz, {LOCALIZACAO.bairro}, {LOCALIZACAO.cidade} —
+                    mesmo espaço de um McDonald's e a ~10 min de uma academia Selfit.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="rotulo mb-1">Formato</dt>
+                  <dd className="text-texto-sub">
+                    Unidade em container de {LOCALIZACAO.area}, self-service, ciclo completo de lavagem +
+                    secagem em ~{LOCALIZACAO.cicloDuracaoMin} minutos.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="rotulo mb-1">Veredito</dt>
+                  <dd className="font-semibold text-primaria">
+                    Projeto viável: TIR ({formatPercent(METRICAS_VIABILIDADE.tir, 1)} a.a.) muito superior à
+                    TMA ({formatPercent(METRICAS_VIABILIDADE.tma, 2)} a.a.), com payback descontado de{' '}
+                    {formatYears(METRICAS_VIABILIDADE.paybackDescontadoAnos)}.
+                  </dd>
+                </div>
+              </dl>
+            </Panel>
+          </div>
+        </section>
       </main>
     </>
   )

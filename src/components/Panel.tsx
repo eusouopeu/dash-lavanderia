@@ -36,11 +36,11 @@ export function Panel({
 }
 
 /** Cabeçalho de bloco: título e uma linha dizendo o que vem abaixo. */
-export function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
+export function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <header>
       <h2 className="text-titulo font-bold text-texto">{title}</h2>
-      <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>
+      {subtitle && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>}
     </header>
   )
 }

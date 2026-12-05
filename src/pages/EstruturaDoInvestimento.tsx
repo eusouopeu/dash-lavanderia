@@ -328,33 +328,36 @@ export function EstruturaDoInvestimento() {
           </Panel>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Panel title={`Capital de giro inicial · ${formatBRL(CAPITAL_DE_GIRO.total)}`}>
-            <CapitalDeGiroTable />
-          </Panel>
-          <Panel title={`Gastos pré-operacionais · ${formatBRL(GASTOS_PRE_OPERACIONAIS.total)}`}>
-            <ul className="divide-y divide-borda">
-              <li className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-apoio text-texto-sub">Legalização e licenciamento</span>
-                <span className="text-apoio font-semibold text-texto">
-                  {formatBRL(GASTOS_PRE_OPERACIONAIS.legalizacaoLicenciamento)}
-                </span>
-              </li>
-              <li className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-apoio text-texto-sub">Estrutura, projetos e obra (container + engenharia)</span>
-                <span className="text-apoio font-semibold text-texto">
-                  {formatBRL(GASTOS_PRE_OPERACIONAIS.estruturaProjetosObra)}
-                </span>
-              </li>
-              <li className="flex items-center justify-between gap-3 pt-3">
-                <span className="text-apoio font-semibold text-texto">Total</span>
-                <span className="text-apoio font-bold text-texto">
-                  {formatBRL(GASTOS_PRE_OPERACIONAIS.total)}
-                </span>
-              </li>
-            </ul>
-          </Panel>
-        </div>
+        <section className="space-y-4">
+          <SectionHeader title="Capital de giro e gastos pré-operacionais" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Panel title={`Capital de giro inicial · ${formatBRL(CAPITAL_DE_GIRO.total)}`}>
+              <CapitalDeGiroTable />
+            </Panel>
+            <Panel title={`Gastos pré-operacionais · ${formatBRL(GASTOS_PRE_OPERACIONAIS.total)}`}>
+              <ul className="divide-y divide-borda">
+                <li className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="text-apoio text-texto-sub">Legalização e licenciamento</span>
+                  <span className="text-apoio font-semibold text-texto">
+                    {formatBRL(GASTOS_PRE_OPERACIONAIS.legalizacaoLicenciamento)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="text-apoio text-texto-sub">Estrutura, projetos e obra (container + engenharia)</span>
+                  <span className="text-apoio font-semibold text-texto">
+                    {formatBRL(GASTOS_PRE_OPERACIONAIS.estruturaProjetosObra)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3 pt-3">
+                  <span className="text-apoio font-semibold text-texto">Total</span>
+                  <span className="text-apoio font-bold text-texto">
+                    {formatBRL(GASTOS_PRE_OPERACIONAIS.total)}
+                  </span>
+                </li>
+              </ul>
+            </Panel>
+          </div>
+        </section>
 
         <section className="space-y-4">
           <SectionHeader
